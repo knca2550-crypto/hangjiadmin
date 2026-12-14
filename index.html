@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9f2e5">
+<title>Hang Ji | หลังบ้านแม่ค้า</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mint:#bfe9d7;--mint-2:#91c9aa;--mint-3:#6fb08c;--mint-soft:#edf8f1;
+  --brown:#927966;--brown-dark:#5f4a3c;--cream:#fffaf3;
+  --bg-top:#d9f2e5;--bg-mid:#f3fbf6;--bg-bot:#fffaf3;
+  --danger:#d96b6b;--danger-soft:#fdecec;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;font-family:'Prompt',system-ui,sans-serif;font-size:13px;
+  color:var(--brown);background:linear-gradient(180deg,var(--bg-top),var(--bg-mid) 45%,var(--bg-bot));
+  min-height:100vh;padding-bottom:96px;
+}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--mint);
+}
+.brand b{display:block;font-size:16px;color:var(--brown-dark)}
+.brand small{font-size:10px;color:var(--mint-3);letter-spacing:1.2px}
+.top-actions{display:flex;gap:8px;align-items:center}
+
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+.card{
+  background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.95);border-radius:20px;
+  padding:16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(145,201,170,.18);
+}
+.card h2{margin:0 0 12px;font-size:15px;color:var(--brown-dark);display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  border:1px solid var(--mint);background:#fff;color:var(--brown-dark);
+  border-radius:999px;padding:7px 14px;font-size:12px;white-space:nowrap;font-weight:500;
+}
+.tab.active{background:linear-gradient(135deg,var(--mint-2),var(--mint-3));color:#fff;border-color:transparent}
+
+.field{margin-bottom:10px}
+.field label{display:block;font-size:11px;color:var(--brown-dark);margin-bottom:4px;font-weight:500}
+.input,.textarea,.select{
+  width:100%;border:1px solid var(--mint);background:var(--cream);
+  border-radius:12px;padding:10px 12px;font-size:13px;color:var(--brown-dark);outline:0;
+}
+.input:focus,.textarea:focus,.select:focus{border-color:var(--mint-3);background:#fff}
+.textarea{min-height:66px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+
+.btn{
+  border:0;border-radius:12px;padding:9px 14px;font-size:12px;font-weight:600;
+  color:#fff;background:linear-gradient(135deg,var(--mint-2),var(--mint-3));
+  box-shadow:0 4px 12px rgba(111,176,140,.35);
+}
+.btn-soft{
+  border:1px solid var(--mint);background:var(--mint-soft);color:var(--brown-dark);
+  border-radius:12px;padding:8px 12px;font-size:12px;font-weight:500;
+}
+.btn-danger{
+  border:0;background:var(--danger-soft);color:var(--danger);
+  border-radius:10px;padding:7px 10px;font-size:11px;font-weight:600;
+}
+
+.list-item{
+  border:1px solid var(--mint-soft);background:#fff;border-radius:15px;
+  padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
+}
+.list-item b{color:var(--brown-dark);font-size:13px;display:block}
+.list-item small{color:var(--brown);font-size:11px;display:block;margin-top:2px;word-break:break-all}
+.item-meta{flex:1;min-width:0}
+.item-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+.switch-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 12px;border-radius:14px;background:var(--cream);margin-bottom:8px;
+}
+.switch-row b{color:var(--brown-dark);font-size:13px}
+
+.color-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.color-box{background:var(--cream);border:1px solid var(--mint-soft);border-radius:12px;padding:8px;text-align:center}
+.color-box label{display:block;font-size:10px;color:var(--brown-dark);margin-bottom:4px}
+.color-box input[type=color]{width:100%;height:32px;border:0;background:none;cursor:pointer}
+
+.qr-preview{
+  margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:14px;border-radius:16px;background:var(--cream);border:1px dashed var(--mint-2);
+}
+.qr-preview img{width:170px;height:170px;border-radius:12px;background:#fff;padding:8px;border:1px solid var(--mint-soft)}
+
+.save-bar{
+  position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:25;
+  width:calc(100% - 28px);max-width:680px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;border-radius:20px;
+  background:rgba(95,74,60,.94);color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.22);
+}
+.save-bar span{font-size:12px}
+
+#toast{
+  position:fixed;top:16px;left:50%;z-index:200;transform:translate(-50%,-80px);
+  background:var(--brown-dark);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:12px;transition:transform .35s ease;
+}
+#toast.show{transform:translate(-50%,0)}
+
+.login-wrap{max-width:380px;margin:60px auto;padding:16px}
+@media(max-width:520px){.row2,.row3,.color-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<div class="login-wrap" id="loginScreen">
+  <div class="card">
+    <h2 style="justify-content:center;font-size:18px">Hang Ji · หลังบ้านแม่ค้า ♡</h2>
+    <p style="text-align:center;font-size:12px;margin:0 0 14px">เข้าสู่ระบบเพื่อแก้ไขทุกส่วนของร้าน</p>
+    <div class="field">
+      <label>รหัสผ่านหลังบ้าน</label>
+      <input type="password" class="input" id="pinInput" placeholder="ค่าเริ่มต้น: hangji123">
+    </div>
+    <button class="btn" style="width:100%;padding:12px" onclick="login()">เข้าสู่ระบบ</button>
+  </div>
+</div>
+
+<div id="adminApp" class="hidden">
+  <header class="topbar">
+    <div class="brand">
+      <b>Hang Ji Admin</b>
+      <small id="syncStatus">กำลังเชื่อมต่อ Firestore...</small>
+    </div>
+    <div class="top-actions">
+      <a class="btn-soft" href="index.html" target="_blank" style="text-decoration:none">ดูหน้าร้าน ↗</a>
+      <button class="btn-danger" onclick="logout()">ออก</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="info" onclick="switchTab('info')">ข้อมูลหลัก</button>
+      <button class="tab" data-tab="contacts" onclick="switchTab('contacts')">ช่องทางติดต่อ & QR</button>
+      <button class="tab" data-tab="products" onclick="switchTab('products')">สินค้า/บริการ</button>
+      <button class="tab" data-tab="queue" onclick="switchTab('queue')">คิวงาน</button>
+      <button class="tab" data-tab="portfolio" onclick="switchTab('portfolio')">ผลงาน</button>
+      <button class="tab" data-tab="theme" onclick="switchTab('theme')">เปิด-ปิด & โทนสี</button>
+    </div>
+
+    <!-- 1. ข้อมูลหลัก -->
+    <section class="card tab-panel" id="panel-info">
+      <h2>ข้อมูลหลักของร้าน</h2>
+      <div class="row2">
+        <div class="field"><label>ชื่อร้าน</label><input class="input" id="shopName"></div>
+        <div class="field"><label>คำโปรยใต้โลโก้</label><input class="input" id="headerSub"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>คำแนะนำตัวร้าน</label><input class="input" id="shopBio"></div>
+        <div class="field"><label>ป้ายสถานะร้าน (เว้นว่างได้)</label><input class="input" id="openStatus" placeholder="เช่น OPEN FOR ORDER"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>หัวข้อบนแบนเนอร์</label><input class="input" id="coverTitle"></div>
+        <div class="field"><label>คำโปรยบนแบนเนอร์</label><input class="input" id="coverSub"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>รูปโปรไฟล์ (URL)</label><input class="input" id="avatar" placeholder="https://..."></div>
+        <div class="field"><label>รูปแบนเนอร์ (URL)</label><input class="input" id="cover" placeholder="https://..."></div>
+      </div>
+      <div class="field"><label>ข้อความท้ายเว็บ (เว้นว่างได้)</label><textarea class="textarea" id="footerText"></textarea></div>
+    </section>
+
+    <!-- 2. ช่องทางติดต่อ & QR Code -->
+    <section class="card tab-panel hidden" id="panel-contacts">
+      <h2>จัดการช่องทางติดต่อ (เพิ่ม / ซ่อน / ลบ ได้เรื่อยๆ)</h2>
+      <div class="row2">
+        <div class="field"><label>ชื่อช่องทาง</label><input class="input" id="cTitle" placeholder="เช่น LINE, Facebook, IG, PromptPay"></div>
+        <div class="field"><label>คำอธิบายสั้นๆ</label><input class="input" id="cSub" placeholder="เช่น ทักแชทสั่งงาน / สแกนจ่าย"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>ลิงก์ (https://...) หรือข้อความ/เลขบัญชี</label><input class="input" id="cValue" placeholder="https://line.me/... หรือ 08x-xxx-xxxx"></div>
+        <div class="field"><label>รูป QR Code ของช่องทางนี้ (URL ถ้ามี)</label><input class="input" id="cQr" placeholder="https://... (ลิงก์รูปภาพ QR)"></div>
+      </div>
+      <button class="btn" style="width:100%" onclick="addContactChannel()">+ เพิ่มช่องทางติดต่อ</button>
+
+      <h2 style="margin-top:18px">รายการช่องทางปัจจุบัน (<span id="contactCount">0</span>)</h2>
+      <div id="contactList"></div>
+
+      <h2 style="margin-top:20px">สร้าง QR Code จากลิงก์</h2>
+      <div class="field">
+        <label>ข้อความหรือลิงก์ที่ต้องการทำเป็น QR Code</label>
+        <input class="input" id="qrGenInput" placeholder="เช่น ลิงก์ร้าน หรือลิงก์ช่องทางติดต่อ">
+      </div>
+      <button class="btn-soft" onclick="generateQrPreview()">สร้างรูป QR Code</button>
+      <div class="qr-preview" id="qrPreviewBox">
+        <span style="font-size:11px;opacity:.75">กรอกลิงก์ด้านบนแล้วกด "สร้างรูป QR Code"</span>
+      </div>
+    </section>
+
+    <!-- 3. สินค้าและบริการ -->
+    <section class="card tab-panel hidden" id="panel-products">
+      <h2>เพิ่มสินค้า / บริการ</h2>
+      <div class="row2">
+        <div class="field"><label>ชื่อสินค้า / บริการ</label><input class="input" id="pName" placeholder="เช่น HEDY Pack"></div>
+        <div class="field"><label>ราคาเริ่มต้น (บาท)</label><input type="number" class="input" id="pPrice" placeholder="100"></div>
+      </div>
+      <div class="field"><label>รายละเอียด</label><input class="input" id="pDesc" placeholder="รายละเอียดสินค้าหรือเรทราคา"></div>
+      <div class="field"><label>ลิงก์รูปภาพ (URL ถ้ามี)</label><input class="input" id="pImg" placeholder="https://..."></div>
+      <button class="btn" style="width:100%" onclick="addProduct()">+ เพิ่มรายการ</button>
+
+      <h2 style="margin-top:20px">รายการทั้งหมด (<span id="prodCount">0</span>)</h2>
+      <div id="prodList"></div>
+    </section>
+
+    <!-- 4. คิวงาน -->
+    <section class="card tab-panel hidden" id="panel-queue">
+      <h2>เพิ่มคิวงานลูกค้า</h2>
+      <div class="row2">
+        <div class="field"><label>ชื่อลูกค้า</label><input class="input" id="qName" placeholder="เช่น คุณเอ"></div>
+        <div class="field"><label>ชื่องาน / รายการ</label><input class="input" id="qJob" placeholder="เช่น ออกแบบปก"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label>สถานะ</label>
+          <select class="select" id="qStatus">
+            <option value="wait">รอคิว</option>
+            <option value="doing">กำลังทำ</option>
+            <option value="done">เสร็จแล้ว</option>
+            <option value="sent">ส่งมอบแล้ว</option>
+          </select>
+        </div>
+        <div class="field"><label>กำหนดส่ง / หมายเหตุ</label><input class="input" id="qDue" placeholder="เช่น 22 ธ.ค."></div>
+        <div class="field"><label>&nbsp;</label><button class="btn" onclick="addQueue()">+ เพิ่มคิว</button></div>
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--brown-dark)">
+        <input type="checkbox" id="qPaid"> ชำระเงินแล้ว
+      </label>
+
+      <h2 style="margin-top:18px">คิวงานทั้งหมด (<span id="queueCount">0</span>)</h2>
+      <div id="queueList"></div>
+    </section>
+
+    <!-- 5. ผลงาน (เพิ่มได้เรื่อยๆ) -->
+    <section class="card tab-panel hidden" id="panel-portfolio">
+      <h2>เพิ่มตัวอย่างผลงาน (เพิ่มได้เรื่อยๆ)</h2>
+      <div class="row2">
+        <div class="field"><label>ชื่อผลงาน (ไม่บังคับ)</label><input class="input" id="pfTitle" placeholder="เช่น ผลงาน 01 / ภาพจิบิ"></div>
+        <div class="field"><label>ลิงก์รูปภาพผลงาน (URL)</label><input class="input" id="pfUrl" placeholder="https://..."></div>
+      </div>
+      <button class="btn" style="width:100%" onclick="addPortfolioItem()">+ เพิ่มผลงาน</button>
+
+      <h2 style="margin-top:18px">รายการผลงานทั้งหมด (<span id="pfCount">0</span>)</h2>
+      <div id="pfList"></div>
+    </section>
+
+    <!-- 6. เปิด-ปิด & โทนสี -->
+    <section class="card tab-panel hidden" id="panel-theme">
+      <h2>เปิด-ปิดหมวดต่างๆ บนหน้าร้าน</h2>
+      <div class="switch-row"><b>หมวดช่องทางการติดต่อ</b><input type="checkbox" id="fnContact"></div>
+      <div class="switch-row"><b>หมวดตัวอย่างผลงาน</b><input type="checkbox" id="fnPortfolio"></div>
+      <div class="switch-row"><b>หมวดสินค้าและบริการ</b><input type="checkbox" id="fnProducts"></div>
+      <div class="switch-row"><b>หมวดเช็กคิวงาน</b><input type="checkbox" id="fnQueue"></div>
+
+      <h2 style="margin-top:16px">โทนสีร้าน</h2>
+      <div class="color-grid">
+        <div class="color-box"><label>มินต์หลัก</label><input type="color" id="cMint"></div>
+        <div class="color-box"><label>มินต์เข้ม</label><input type="color" id="cMint2"></div>
+        <div class="color-box"><label>accent</label><input type="color" id="cMint3"></div>
+        <div class="color-box"><label>น้ำตาลหลัก</label><input type="color" id="cBrown"></div>
+        <div class="color-box"><label>น้ำตาลเข้ม</label><input type="color" id="cBrownDark"></div>
+        <div class="color-box"><label>พื้นหลังบน</label><input type="color" id="cBgTop"></div>
+      </div>
+
+      <h2 style="margin-top:16px">รหัสผ่านหลังบ้าน</h2>
+      <div class="field">
+        <label>รหัสผ่านเข้าหลังบ้าน</label>
+        <input class="input" id="adminPinInput" placeholder="hangji123">
+      </div>
+    </section>
+  </div>
+
+  <div class="save-bar">
+    <span>บันทึกเพื่ออัปเดตหน้าร้านทันที</span>
+    <button class="btn" onclick="saveStore()">บันทึกทั้งหมด</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBs0RBjQd3a0YS4Cvw-afEHYdhdR4sINLo",
+  authDomain: "hang-ji-6c853.firebaseapp.com",
+  projectId: "hang-ji-6c853",
+  storageBucket: "hang-ji-6c853.firebasestorage.app",
+  messagingSenderId: "160102081168",
+  appId: "1:160102081168:web:8ac27c87699f300e082e15",
+  measurementId: "G-HDDH17TEPZ"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+db.settings({ experimentalForceLongPolling: true, useFetchStreams: false });
+const docRef = db.collection("store").doc("config");
+
+const DEFAULT_DATA = {
+  adminPin: "hangji123",
+  shopName: "Hang Ji",
+  headerSub: "ONLINE STORE",
+  shopBio: "Welcome to my little shop",
+  openStatus: "OPEN FOR ORDER",
+  coverTitle: "Hang Ji ♡",
+  coverSub: "YOUR LITTLE ONLINE SHOP",
+  footerText: "Thank you for visiting Hang Ji ♡\nHave a lovely day! ✿",
+  avatar: "", cover: "",
+  contactChannels: [
+    { id:"ch-line", title:"LINE", sub:"ทักแชทสอบถาม / สั่งซื้อ", value:"https://line.me", qr:"", enabled:true },
+    { id:"ch-fb", title:"Facebook", sub:"ทักแชทสอบถาม / สั่งซื้อ", value:"https://facebook.com", qr:"", enabled:true }
+  ],
+  portfolioItems: [],
+  colors: { mint:"#bfe9d7", mint2:"#91c9aa", mint3:"#6fb08c", brown:"#927966", brownDark:"#5f4a3c", bgTop:"#d9f2e5" },
+  functions: { portfolio:true, products:true, queue:true, contact:true },
+  products: [],
+  queue: []
+};
+
+const Q_LABELS = { wait:"รอคิว", doing:"กำลังทำ", done:"เสร็จแล้ว", sent:"ส่งมอบแล้ว" };
+let STATE = structuredClone(DEFAULT_DATA);
+const $ = id => document.getElementById(id);
+
+function showToast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2400);
+}
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+}
+
+function login(){
+  if ($("pinInput").value.trim() !== (STATE.adminPin || "hangji123")) {
+    return showToast("รหัสผ่านไม่ถูกต้องค่ะ");
+  }
+  sessionStorage.setItem("hangji_admin_auth", "1");
+  $("loginScreen").classList.add("hidden");
+  $("adminApp").classList.remove("hidden");
+  fillForm();
+}
+function logout(){
+  sessionStorage.removeItem("hangji_admin_auth");
+  location.reload();
+}
+
+docRef.onSnapshot(snap => {
+  if (snap.exists) {
+    const d = snap.data();
+    let channels = Array.isArray(d.contactChannels) ? d.contactChannels : null;
+    if (!channels && (d.line || d.facebook)) {
+      channels = [
+        ...(d.line ? [{ id:"ch-line", title:"LINE", sub:"ทักแชทสอบถาม / สั่งซื้อ", value:d.line, qr:"", enabled:true }] : []),
+        ...(d.facebook ? [{ id:"ch-fb", title:"Facebook", sub:"ทักแชทสอบถาม / สั่งซื้อ", value:d.facebook, qr:"", enabled:true }] : [])
+      ];
+    }
+    const pfItems = Array.isArray(d.portfolioItems)
+      ? d.portfolioItems
+      : (Array.isArray(d.portfolio) ? d.portfolio.filter(Boolean).map((url, idx) => ({
+          id:"pf-" + idx, title:`ตัวอย่างงาน 0${idx + 1}`, url, enabled:true
+        })) : []);
+
+    STATE = {
+      ...DEFAULT_DATA,
+      ...d,
+      contactChannels: channels || [],
+      portfolioItems: pfItems,
+      colors: { ...DEFAULT_DATA.colors, ...(d.colors || {}) },
+      functions: { ...DEFAULT_DATA.functions, ...(d.functions || {}) },
+      products: Array.isArray(d.products) ? d.products : [],
+      queue: Array.isArray(d.queue) ? d.queue : []
+    };
+  }
+  $("syncStatus").textContent = "ซิงก์แล้ว · Firestore";
+  if (sessionStorage.getItem("hangji_admin_auth")) fillForm();
+}, err => {
+  $("syncStatus").textContent = "เชื่อมต่อผิดพลาด";
+  console.error(err);
+});
+
+function fillForm(){
+  $("shopName").value = STATE.shopName || "";
+  $("headerSub").value = STATE.headerSub || "";
+  $("shopBio").value = STATE.shopBio || "";
+  $("openStatus").value = STATE.openStatus || "";
+  $("coverTitle").value = STATE.coverTitle || "";
+  $("coverSub").value = STATE.coverSub || "";
+  $("avatar").value = STATE.avatar || "";
+  $("cover").value = STATE.cover || "";
+  $("footerText").value = STATE.footerText || "";
+
+  $("fnContact").checked = STATE.functions?.contact !== false;
+  $("fnPortfolio").checked = STATE.functions?.portfolio !== false;
+  $("fnProducts").checked = STATE.functions?.products !== false;
+  $("fnQueue").checked = STATE.functions?.queue !== false;
+
+  $("cMint").value = STATE.colors?.mint || "#bfe9d7";
+  $("cMint2").value = STATE.colors?.mint2 || "#91c9aa";
+  $("cMint3").value = STATE.colors?.mint3 || "#6fb08c";
+  $("cBrown").value = STATE.colors?.brown || "#927966";
+  $("cBrownDark").value = STATE.colors?.brownDark || "#5f4a3c";
+  $("cBgTop").value = STATE.colors?.bgTop || "#d9f2e5";
+  $("adminPinInput").value = STATE.adminPin || "hangji123";
+
+  renderContactsAdmin();
+  renderProductsAdmin();
+  renderQueueAdmin();
+  renderPortfolioAdmin();
+}
+
+function switchTab(name){
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "panel-" + name));
+}
+
+function addContactChannel(){
+  const title = $("cTitle").value.trim();
+  const sub = $("cSub").value.trim();
+  const value = $("cValue").value.trim();
+  const qr = $("cQr").value.trim();
+  if (!title && !value && !qr) return showToast("กรอกข้อมูลช่องทางก่อนนะคะ");
+  STATE.contactChannels.push({
+    id: "ch-" + Date.now(),
+    title: title || "ช่องทางติดต่อ",
+    sub, value, qr, enabled: true
+  });
+  $("cTitle").value = $("cSub").value = $("cValue").value = $("cQr").value = "";
+  renderContactsAdmin();
+  saveStore("เพิ่มช่องทางติดต่อแล้ว ♡");
+}
+
+function toggleContactChannel(idx){
+  STATE.contactChannels[idx].enabled = STATE.contactChannels[idx].enabled === false ? true : false;
+  renderContactsAdmin();
+  saveStore("อัปเดตการแสดงผลช่องทางแล้ว");
+}
+
+function deleteContactChannel(idx){
+  STATE.contactChannels.splice(idx, 1);
+  renderContactsAdmin();
+  saveStore("ลบช่องทางติดต่อแล้ว");
+}
+
+function renderContactsAdmin(){
+  const list = STATE.contactChannels || [];
+  $("contactCount").textContent = list.length;
+  $("contactList").innerHTML = list.length ? list.map((c, i) => `
+    <div class="list-item">
+      <div class="item-meta">
+        <b>${esc(c.title)} ${c.qr ? "· [มี QR]" : ""}</b>
+        <small>${esc(c.sub || "")} ${c.value ? "— " + esc(c.value) : ""}</small>
+        <small style="color:${c.enabled === false ? 'var(--danger)' : 'var(--mint-3)'}">
+          ${c.enabled === false ? "ซ่อนอยู่บนหน้าร้าน" : "แสดงบนหน้าร้าน"}
+        </small>
+      </div>
+      <div class="item-actions">
+        <button class="btn-soft" onclick="toggleContactChannel(${i})">${c.enabled === false ? "เอาขึ้น" : "ซ่อน"}</button>
+        <button class="btn-danger" onclick="deleteContactChannel(${i})">ลบ</button>
+      </div>
+    </div>
+  `).join("") : `<p style="font-size:12px;text-align:center;opacity:.7">ไม่มีช่องทางติดต่อบนหน้าร้าน</p>`;
+}
+
+function generateQrPreview(){
+  const text = $("qrGenInput").value.trim() || location.origin + "/index.html";
+  const src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(text);
+  $("qrPreviewBox").innerHTML = `
+    <img src="${esc(src)}" alt="QR Code">
+    <span style="font-size:11px;word-break:break-all;text-align:center">${esc(text)}</span>
+    <button class="btn-soft" onclick="navigator.clipboard?.writeText('${esc(src)}').then(()=>showToast('คัดลอกลิงก์รูป QR แล้ว'))">คัดลอกลิงก์รูป QR</button>
+  `;
+}
+
+function addProduct(){
+  const name = $("pName").value.trim();
+  const price = Number($("pPrice").value || 0);
+  const desc = $("pDesc").value.trim();
+  const img = $("pImg").value.trim();
+  if (!name) return showToast("กรอกชื่อสินค้าก่อนนะคะ");
+  STATE.products.unshift({ id: Date.now().toString(), name, price, desc, img, on: true });
+  $("pName").value = $("pPrice").value = $("pDesc").value = $("pImg").value = "";
+  renderProductsAdmin();
+  saveStore("เพิ่มรายการแล้ว ♡");
+}
+
+function toggleProduct(idx){
+  STATE.products[idx].on = STATE.products[idx].on === false ? true : false;
+  renderProductsAdmin();
+  saveStore("อัปเดตสถานะแล้ว");
+}
+
+function deleteProduct(idx){
+  STATE.products.splice(idx, 1);
+  renderProductsAdmin();
+  saveStore("ลบรายการแล้ว");
+}
+
+function renderProductsAdmin(){
+  const list = STATE.products || [];
+  $("prodCount").textContent = list.length;
+  $("prodList").innerHTML = list.length ? list.map((p, i) => `
+    <div class="list-item">
+      <div class="item-meta">
+        <b>${esc(p.name)} · ฿${Number(p.price||0).toLocaleString()}</b>
+        <small>${esc(p.desc || "-")}</small>
+        <small style="color:${p.on === false ? 'var(--danger)' : 'var(--mint-3)'}">
+          ${p.on === false ? "ซ่อนอยู่" : "แสดงอยู่"}
+        </small>
+      </div>
+      <div class="item-actions">
+        <button class="btn-soft" onclick="toggleProduct(${i})">${p.on === false ? "เอาขึ้น" : "ซ่อน"}</button>
+        <button class="btn-danger" onclick="deleteProduct(${i})">ลบ</button>
+      </div>
+    </div>
+  `).join("") : `<p style="font-size:12px;text-align:center;opacity:.7">ยังไม่มีสินค้า/บริการ</p>`;
+}
+
+function addQueue(){
+  const name = $("qName").value.trim();
+  const job = $("qJob").value.trim();
+  const status = $("qStatus").value;
+  const due = $("qDue").value.trim();
+  const paid = $("qPaid").checked;
+  if (!name || !job) return showToast("กรอกชื่อลูกค้าและชื่องานก่อนนะคะ");
+  STATE.queue.unshift({ id: Date.now().toString(), name, job, status, due, paid });
+  $("qName").value = $("qJob").value = $("qDue").value = "";
+  $("qPaid").checked = false;
+  renderQueueAdmin();
+  saveStore("เพิ่มคิวงานแล้ว ♡");
+}
+
+function updateQueueStatus(idx, status){
+  STATE.queue[idx].status = status;
+  saveStore("เปลี่ยนสถานะคิวแล้ว");
+}
+
+function toggleQueuePaid(idx){
+  STATE.queue[idx].paid = !STATE.queue[idx].paid;
+  renderQueueAdmin();
+  saveStore("อัปเดตสถานะการชำระเงินแล้ว");
+}
+
+function deleteQueue(idx){
+  STATE.queue.splice(idx, 1);
+  renderQueueAdmin();
+  saveStore("ลบคิวงานแล้ว");
+}
+
+function renderQueueAdmin(){
+  const list = STATE.queue || [];
+  $("queueCount").textContent = list.length;
+  $("queueList").innerHTML = list.length ? list.map((q, i) => `
+    <div class="list-item">
+      <div class="item-meta">
+        <b>${esc(q.name)} · ${esc(q.job)}</b>
+        <small>${q.due ? "กำหนดส่ง: " + esc(q.due) + " · " : ""}${q.paid ? "ชำระเงินแล้ว" : "ยังไม่ชำระ"}</small>
+      </div>
+      <div class="item-actions">
+        <select class="select" style="width:auto;padding:6px 8px;font-size:11px" onchange="updateQueueStatus(${i}, this.value)">
+          ${Object.entries(Q_LABELS).map(([k, v]) => `<option value="${k}" ${q.status===k?"selected":""}>${v}</option>`).join("")}
+        </select>
+        <button class="btn-soft" onclick="toggleQueuePaid(${i})">${q.paid ? "จ่ายแล้ว" : "ติ๊กจ่าย"}</button>
+        <button class="btn-danger" onclick="deleteQueue(${i})">ลบ</button>
+      </div>
+    </div>
+  `).join("") : `<p style="font-size:12px;text-align:center;opacity:.7">ยังไม่มีคิวงาน</p>`;
+}
+
+function addPortfolioItem(){
+  const title = $("pfTitle").value.trim();
+  const url = $("pfUrl").value.trim();
+  if (!url) return showToast("กรอกลิงก์รูปภาพผลงานก่อนนะคะ");
+  STATE.portfolioItems.push({
+    id: "pf-" + Date.now(),
+    title: title || `ผลงาน ${STATE.portfolioItems.length + 1}`,
+    url,
+    enabled: true
+  });
+  $("pfTitle").value = $("pfUrl").value = "";
+  renderPortfolioAdmin();
+  saveStore("เพิ่มผลงานแล้ว ♡");
+}
+
+function togglePortfolioItem(idx){
+  STATE.portfolioItems[idx].enabled = STATE.portfolioItems[idx].enabled === false ? true : false;
+  renderPortfolioAdmin();
+  saveStore("อัปเดตการแสดงผลผลงานแล้ว");
+}
+
+function deletePortfolioItem(idx){
+  STATE.portfolioItems.splice(idx, 1);
+  renderPortfolioAdmin();
+  saveStore("ลบผลงานแล้ว");
+}
+
+function renderPortfolioAdmin(){
+  const list = STATE.portfolioItems || [];
+  $("pfCount").textContent = list.length;
+  $("pfList").innerHTML = list.length ? list.map((item, i) => `
+    <div class="list-item">
+      <div class="item-meta">
+        <b>${esc(item.title || "ผลงาน")}</b>
+        <small>${esc(item.url || "")}</small>
+        <small style="color:${item.enabled === false ? 'var(--danger)' : 'var(--mint-3)'}">
+          ${item.enabled === false ? "ซ่อนอยู่บนหน้าร้าน" : "แสดงบนหน้าร้าน"}
+        </small>
+      </div>
+      <div class="item-actions">
+        <button class="btn-soft" onclick="togglePortfolioItem(${i})">${item.enabled === false ? "เอาขึ้น" : "ซ่อน"}</button>
+        <button class="btn-danger" onclick="deletePortfolioItem(${i})">ลบ</button>
+      </div>
+    </div>
+  `).join("") : `<p style="font-size:12px;text-align:center;opacity:.7">ยังไม่มีผลงาน (เพิ่มได้เรื่อยๆ)</p>`;
+}
+
+function saveStore(customMsg){
+  const payload = {
+    ...STATE,
+    adminPin: ($("adminPinInput").value || "hangji123").trim(),
+    shopName: $("shopName").value.trim() || "Hang Ji",
+    headerSub: $("headerSub").value.trim(),
+    shopBio: $("shopBio").value.trim(),
+    openStatus: $("openStatus").value.trim(),
+    coverTitle: $("coverTitle").value.trim(),
+    coverSub: $("coverSub").value.trim(),
+    avatar: $("avatar").value.trim(),
+    cover: $("cover").value.trim(),
+    footerText: $("footerText").value,
+    portfolioItems: STATE.portfolioItems || [],
+    functions: {
+      contact: $("fnContact").checked,
+      portfolio: $("fnPortfolio").checked,
+      products: $("fnProducts").checked,
+      queue: $("fnQueue").checked
+    },
+    colors: {
+      ...STATE.colors,
+      mint: $("cMint").value,
+      mint2: $("cMint2").value,
+      mint3: $("cMint3").value,
+      brown: $("cBrown").value,
+      brownDark: $("cBrownDark").value,
+      bgTop: $("cBgTop").value
+    }
+  };
+  STATE = payload;
+  docRef.set(payload, { merge: true })
+    .then(() => showToast(customMsg || "บันทึกข้อมูลเรียบร้อยแล้ว ♡"))
+    .catch(err => { console.error(err); showToast("บันทึกไม่สำเร็จ ตรวจสอบสิทธิ์ Firestore"); });
+}
+
+if (sessionStorage.getItem("hangji_admin_auth")) {
+  $("loginScreen").classList.add("hidden");
+  $("adminApp").classList.remove("hidden");
+  fillForm();
+}
+$("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+</script>
+</body>
+</html>
