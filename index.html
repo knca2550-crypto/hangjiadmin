@@ -3,482 +3,288 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<title>Hang Ji | หลังบ้านแม่ค้า</title>
+<meta name="theme-color" content="#FDFBF0">
+<title>Hang Ji | หลังบ้านจัดการร้าน</title>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --mint:#bfe9d7;--mint-2:#91c9aa;--mint-3:#6fb08c;--mint-soft:#f5f7f6;
-  --brown:#111111;--brown-dark:#111111;--cream:#ffffff;
-  --bg-top:#ffffff;--bg-mid:#ffffff;--bg-bot:#ffffff;
-  --card-bg:#ffffff;--surface-bar:#111111;
-  --danger:#c92a2a;--danger-soft:#fff5f5;
+  --mint:#DCE9FA;
+  --mint-2:#95BAEB;
+  --mint-3:#930400;
+  --cream:#FFF7E6;
+  --brown:#A34D48;
+  --brown-dark:#930400;
+  --bg:#FDFBF0;
+  --line:rgba(149,186,235,.65);
   color-scheme:light;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;font-family:'Prompt',sans-serif;-webkit-tap-highlight-color:transparent}
 body{
-  margin:0;font-family:'Prompt',system-ui,sans-serif;font-size:13px;
-  color:#111111;background:#ffffff;
-  min-height:100vh;padding-bottom:96px;
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at 50% 0%, #FFFDF7 0%, #FAF5E8 100%);
+  color:var(--brown-dark);
+  padding:16px 16px 110px;
 }
-h1,h2,h3,h4,h5,h6,p,b,strong,small,label,span,div,a,button,input,select,textarea{
-  color:#111111;
-}
-button,input,select,textarea{font-family:inherit}
-button{cursor:pointer}
 .hidden{display:none!important}
+.wrap{max-width:760px;margin:0 auto}
+
+.lock-screen{
+  min-height:80vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.lock-card{
+  width:100%;
+  max-width:380px;
+  background:rgba(255,250,240,.96);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:26px 22px;
+  box-shadow:0 12px 32px rgba(147,4,0,.12);
+  text-align:center;
+}
+.lock-card h2{margin:0 0 6px;font-size:21px;font-weight:700}
+.lock-card p{margin:0 0 16px;font-size:12px;color:var(--brown)}
 
 .topbar{
-  position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:12px 16px;background:#ffffff;
-  border-bottom:1px solid #e5e7eb;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(255,250,240,.95);border:1px solid var(--line);border-radius:24px;
+  padding:16px 20px;box-shadow:0 8px 26px rgba(147,4,0,.08);margin-bottom:16px;
 }
-.brand b{display:block;font-size:16px;color:#111111}
-.brand small{font-size:10px;color:#111111;letter-spacing:1.2px}
-.top-actions{display:flex;gap:8px;align-items:center}
+.brand h1{margin:0;font-size:20px;font-weight:700;color:var(--brown-dark)}
+.brand p{margin:2px 0 0;font-size:12px;color:var(--brown)}
+.top-actions{display:flex;flex-wrap:wrap;gap:8px}
 
-.wrap{max-width:720px;margin:0 auto;padding:16px;background:#ffffff}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}
+.tab-btn{
+  border:1px solid var(--line);background:#FFF7E6;color:var(--brown-dark);
+  border-radius:16px;padding:10px 16px;font-size:13px;font-weight:600;
+  white-space:nowrap;cursor:pointer;transition:.2s;
+}
+.tab-btn.active{
+  background:linear-gradient(135deg,#930400,#A81712);color:#FFF7E6;
+  border-color:#930400;box-shadow:0 6px 16px rgba(147,4,0,.22);
+}
+
+.panel{display:none}
+.panel.active{display:block}
+
 .card{
-  background:#ffffff;
-  border:1px solid #e5e7eb;border-radius:20px;
-  padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.04);
+  background:rgba(255,250,240,.95);border:1px solid var(--line);border-radius:22px;
+  padding:18px;box-shadow:0 8px 24px rgba(147,4,0,.07);margin-bottom:14px;
 }
-.card h2{margin:0 0 12px;font-size:15px;color:#111111;display:flex;align-items:center;justify-content:space-between;gap:8px}
-
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none;background:#ffffff}
-.tabs::-webkit-scrollbar{display:none}
-.tab{
-  border:1px solid #d1d5db;background:#ffffff;color:#111111;
-  border-radius:999px;padding:7px 14px;font-size:12px;white-space:nowrap;font-weight:500;
+.card-title{
+  margin:0 0 12px;font-size:15px;font-weight:700;color:var(--brown-dark);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
-.tab.active{background:#111111;color:#ffffff;border-color:#111111}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.grid-2{grid-template-columns:1fr}}
 
-.field{margin-bottom:10px}
-.field label{display:block;font-size:11px;color:#111111;margin-bottom:4px;font-weight:500}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:var(--brown-dark)}
 .input,.textarea,.select{
-  width:100%;border:1px solid #d1d5db;background:#ffffff;
-  border-radius:12px;padding:10px 12px;font-size:13px;color:#111111;outline:0;
+  width:100%;border:1px solid var(--mint-2);background:#FFFAF0;color:var(--brown-dark);
+  border-radius:14px;padding:11px 13px;font-size:13px;outline:0;transition:.2s;
 }
-.input:focus,.textarea:focus,.select:focus{border-color:#111111;background:#ffffff}
-.textarea{min-height:66px;resize:vertical}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.row3{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.input:focus,.textarea:focus,.select:focus{
+  border-color:#930400;box-shadow:0 0 0 3px rgba(149,186,235,.35);
+}
+.textarea{min-height:76px;resize:vertical}
+
+.color-row{display:flex;align-items:center;gap:10px}
+.color-picker{
+  width:48px;height:42px;border:1px solid var(--mint-2);
+  border-radius:12px;background:#FFF;padding:2px;cursor:pointer;flex-shrink:0;
+}
 
 .btn{
-  border:1px solid #111111;border-radius:12px;padding:9px 14px;font-size:12px;font-weight:600;
-  color:#ffffff;background:#111111;
+  border:0;border-radius:14px;padding:10px 15px;font-size:12px;font-weight:600;
+  cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;
 }
-.btn-soft{
-  border:1px solid #d1d5db;background:#ffffff;color:#111111;
-  border-radius:12px;padding:8px 12px;font-size:12px;font-weight:500;
+.btn:active{transform:scale(.97)}
+.btn-primary{
+  background:linear-gradient(135deg,#930400,#A81712);color:#FFF7E6;
+  box-shadow:0 6px 16px rgba(147,4,0,.24);
 }
-.btn-danger{
-  border:1px solid #fca5a5;background:#ffffff;color:#b91c1c;
-  border-radius:10px;padding:7px 10px;font-size:11px;font-weight:600;
-}
+.btn-soft{background:#DCE9FA;color:#930400;border:1px solid var(--mint-2)}
+.btn-danger{background:#FFE5E3;color:#930400;border:1px solid #F2B5B0}
 
 .list-item{
-  border:1px solid #e5e7eb;background:#ffffff;border-radius:15px;
-  padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
+  border:1px solid var(--line);background:#FFFDF7;border-radius:18px;
+  padding:14px;margin-bottom:10px;
 }
-.list-item b{color:#111111;font-size:13px;display:block}
-.list-item small{color:#111111;font-size:11px;display:block;margin-top:2px;word-break:break-all}
-.item-meta{flex:1;min-width:0}
-.item-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-
-.switch-row{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:10px 12px;border-radius:14px;background:#ffffff;border:1px solid #e5e7eb;margin-bottom:8px;
+.list-item-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;
 }
-.switch-row b{color:#111111;font-size:13px}
-
-.color-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.color-box{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:8px;text-align:center}
-.color-box label{display:block;font-size:11px;color:#111111;margin-bottom:4px;font-weight:500}
-.color-box input[type=color]{width:100%;height:32px;border:1px solid #d1d5db;border-radius:8px;background:#ffffff;cursor:pointer;padding:2px}
-
-.zone-card{
-  border:1px solid #e5e7eb;border-radius:16px;padding:12px;margin-bottom:10px;background:#ffffff;
+.badge{
+  font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;
+  background:#DCE9FA;color:#930400;
 }
-.zone-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;
-}
-.zone-head b{font-size:13px;color:#111111}
-.mode-toggle{display:inline-flex;border:1px solid #d1d5db;border-radius:10px;overflow:hidden;background:#ffffff}
-.mode-btn{
-  border:0;background:#ffffff;color:#111111;padding:5px 10px;font-size:11px;font-weight:500;
-}
-.mode-btn.active{background:#111111;color:#ffffff;font-weight:600}
-.zone-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end}
-.swatch-preview{
-  height:28px;border-radius:10px;border:1px solid #d1d5db;margin-top:8px;
-}
-
-.qr-preview{
-  margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:8px;
-  padding:14px;border-radius:16px;background:#ffffff;border:1px dashed #9ca3af;
-}
-.qr-preview img{width:170px;height:170px;border-radius:12px;background:#ffffff;padding:8px;border:1px solid #e5e7eb}
+.check-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:12px;font-weight:500}
+.check-row label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:0}
 
 .save-bar{
-  position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:25;
-  width:calc(100% - 28px);max-width:680px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:10px 14px;border-radius:20px;border:1px solid #111111;
-  background:#ffffff;color:#111111;box-shadow:0 8px 24px rgba(0,0,0,.12);
+  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
+  width:calc(100% - 32px);max-width:720px;z-index:50;
+  background:rgba(255,247,230,.96);backdrop-filter:blur(12px);
+  border:1px solid var(--mint-2);border-radius:22px;padding:12px 16px;
+  box-shadow:0 12px 30px rgba(147,4,0,.18);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
-.save-bar span{font-size:12px;color:#111111;font-weight:500}
+.save-status{font-size:12px;color:var(--brown)}
+.save-btn{padding:12px 22px;font-size:13px;border-radius:15px}
 
 #toast{
-  position:fixed;top:16px;left:50%;z-index:200;transform:translate(-50%,-80px);
-  background:#ffffff;color:#111111;border:1px solid #111111;padding:10px 18px;border-radius:999px;
-  font-size:12px;font-weight:500;transition:transform .35s ease;box-shadow:0 6px 20px rgba(0,0,0,.12);
+  position:fixed;top:18px;left:50%;transform:translate(-50%,-100px);z-index:200;
+  background:#930400;color:#FFF7E6;padding:11px 20px;border-radius:999px;
+  font-size:12px;font-weight:500;box-shadow:0 10px 26px rgba(147,4,0,.28);
+  transition:transform .35s ease;
 }
 #toast.show{transform:translate(-50%,0)}
-
-.login-wrap{max-width:380px;margin:60px auto;padding:16px;background:#ffffff}
-@media(max-width:520px){.row2,.row3,.color-grid,.zone-controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <div id="toast"></div>
 
-<div class="login-wrap" id="loginScreen">
-  <div class="card">
-    <h2 style="justify-content:center;font-size:18px">Hang Ji · หลังบ้านแม่ค้า ♡</h2>
-    <p style="text-align:center;font-size:12px;margin:0 0 14px">เข้าสู่ระบบเพื่อแก้ไขทุกส่วนของร้าน</p>
+<!-- หน้าล็อกอิน -->
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-card">
+    <h2>เข้าสู่ระบบหลังบ้าน ♡</h2>
+    <p>กรอกรหัสผ่านเพื่อจัดการร้าน Hang Ji</p>
     <div class="field">
-      <label>รหัสผ่านหลังบ้าน</label>
-      <input type="password" class="input" id="pinInput" placeholder="ค่าเริ่มต้น: hangji123">
+      <input class="input" type="password" id="loginPass" placeholder="กรอกรหัสผ่านหลังบ้าน">
     </div>
-    <button class="btn" style="width:100%;padding:12px" onclick="login()">เข้าสู่ระบบ</button>
+    <button class="btn btn-primary" style="width:100%;padding:12px" id="loginBtn">เข้าสู่ระบบ</button>
+    <p id="loginHint" style="margin-top:12px;font-size:11px;opacity:.85">รหัสเริ่มต้น: hangji123</p>
   </div>
 </div>
 
-<div id="adminApp" class="hidden">
+<!-- หน้าจัดการร้าน -->
+<div class="wrap hidden" id="adminApp">
   <header class="topbar">
     <div class="brand">
-      <b>Hang Ji Admin</b>
-      <small id="syncStatus">กำลังเชื่อมต่อ Firestore...</small>
+      <h1>Hang Ji · Admin Panel</h1>
+      <p id="syncHint">กำลังเชื่อมต่อความน่ารัก...</p>
     </div>
     <div class="top-actions">
-      <a class="btn-soft" href="index.html" target="_blank" style="text-decoration:none">ดูหน้าร้าน ↗</a>
-      <button class="btn-danger" onclick="logout()">ออก</button>
+      <button class="btn btn-soft" onclick="exportJSON()">สำรอง JSON</button>
+      <label class="btn btn-soft">
+        นำเข้า JSON <input type="file" accept=".json" onchange="importJSON(event)" hidden>
+      </label>
+      <button class="btn btn-danger" onclick="logoutAdmin()">ออกจากระบบ</button>
     </div>
   </header>
 
-  <div class="wrap">
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-tab="info" onclick="switchTab('info')">ข้อมูลหลัก</button>
-      <button class="tab" data-tab="contacts" onclick="switchTab('contacts')">ช่องทางติดต่อ & QR</button>
-      <button class="tab" data-tab="products" onclick="switchTab('products')">สินค้า/บริการ</button>
-      <button class="tab" data-tab="queue" onclick="switchTab('queue')">คิวงาน</button>
-      <button class="tab" data-tab="portfolio" onclick="switchTab('portfolio')">ผลงาน</button>
-      <button class="tab" data-tab="theme" onclick="switchTab('theme')">เปิด-ปิด & โทนสี</button>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="shop" onclick="switchTab('shop')">ข้อมูลร้าน & รหัสผ่าน</button>
+    <button class="tab-btn" data-tab="colors" onclick="switchTab('colors')">สีธีม</button>
+    <button class="tab-btn" data-tab="products" onclick="switchTab('products')">สินค้าและบริการ</button>
+    <button class="tab-btn" data-tab="queue" onclick="switchTab('queue')">เช็กคิวงาน</button>
+    <button class="tab-btn" data-tab="portfolio" onclick="switchTab('portfolio')">ผลงานและโมดูล</button>
+  </div>
+
+  <!-- แท็บ 1: ข้อมูลร้าน & รหัสผ่าน -->
+  <section class="panel active" id="panel-shop">
+    <div class="card">
+      <div class="card-title">รหัสผ่านเข้าหลังบ้าน</div>
+      <div class="field">
+        <label>รหัสผ่านสำหรับเข้าหลังบ้าน (แก้ไขได้)</label>
+        <input class="input" type="text" id="adminPass" placeholder="ตั้งรหัสผ่านใหม่">
+      </div>
     </div>
 
-    <!-- 1. ข้อมูลหลัก -->
-    <section class="card tab-panel" id="panel-info">
-      <h2>ข้อมูลหลักของร้าน</h2>
-      <div class="row2">
+    <div class="card">
+      <div class="card-title">ข้อมูลหลักของร้าน</div>
+      <div class="grid-2">
         <div class="field"><label>ชื่อร้าน</label><input class="input" id="shopName"></div>
-        <div class="field"><label>คำโปรยใต้โลโก้</label><input class="input" id="headerSub"></div>
+        <div class="field"><label>คำโปรยใต้โลโก้บน</label><input class="input" id="headerSub"></div>
+        <div class="field"><label>คำแนะนำตัวใต้โปรไฟล์</label><input class="input" id="shopBio"></div>
+        <div class="field"><label>ป้ายสถานะร้าน</label><input class="input" id="openStatus"></div>
+        <div class="field"><label>หัวข้อบนภาพ Cover</label><input class="input" id="coverTitle"></div>
+        <div class="field"><label>คำบรรยายบนภาพ Cover</label><input class="input" id="coverSub"></div>
       </div>
-      <div class="row2">
-        <div class="field"><label>คำแนะนำตัวร้าน</label><input class="input" id="shopBio"></div>
-        <div class="field"><label>ป้ายสถานะร้าน (เว้นว่างได้)</label><input class="input" id="openStatus" placeholder="เช่น OPEN FOR ORDER"></div>
-      </div>
-      <div class="row2">
-        <div class="field"><label>หัวข้อบนแบนเนอร์</label><input class="input" id="coverTitle"></div>
-        <div class="field"><label>คำโปรยบนแบนเนอร์</label><input class="input" id="coverSub"></div>
-      </div>
-      <div class="row2">
-        <div class="field"><label>รูปโปรไฟล์ (URL)</label><input class="input" id="avatar" placeholder="https://..."></div>
-        <div class="field"><label>รูปแบนเนอร์ (URL)</label><input class="input" id="cover" placeholder="https://..."></div>
-      </div>
-      <div class="field"><label>ข้อความท้ายเว็บ (เว้นว่างได้)</label><textarea class="textarea" id="footerText"></textarea></div>
-    </section>
+      <div class="field"><label>ข้อความท้ายหน้า (Footer)</label><textarea class="textarea" id="footerText"></textarea></div>
+    </div>
 
-    <!-- 2. ช่องทางติดต่อ & QR Code -->
-    <section class="card tab-panel hidden" id="panel-contacts">
-      <h2>จัดการช่องทางติดต่อ (เพิ่ม / ซ่อน / ลบ ได้เรื่อยๆ)</h2>
-      <div class="row2">
-        <div class="field"><label>ชื่อช่องทาง</label><input class="input" id="cTitle" placeholder="เช่น LINE, Facebook, IG, PromptPay"></div>
-        <div class="field"><label>คำอธิบายสั้นๆ</label><input class="input" id="cSub" placeholder="เช่น ทักแชทสั่งงาน / สแกนจ่าย"></div>
+    <div class="card">
+      <div class="card-title">รูปภาพและช่องทางติดต่อ</div>
+      <div class="grid-2">
+        <div class="field"><label>ลิงก์ LINE</label><input class="input" id="line" placeholder="https://line.me/ti/p/..."></div>
+        <div class="field"><label>ลิงก์ Facebook</label><input class="input" id="facebook" placeholder="https://facebook.com/..."></div>
+        <div class="field"><label>URL รูป Avatar</label><input class="input" id="avatar" placeholder="https://..."></div>
+        <div class="field"><label>URL รูป Cover</label><input class="input" id="cover" placeholder="https://..."></div>
       </div>
-      <div class="row2">
-        <div class="field"><label>ลิงก์ (https://...) หรือข้อความ/เลขบัญชี</label><input class="input" id="cValue" placeholder="https://line.me/... หรือ 08x-xxx-xxxx"></div>
-        <div class="field"><label>รูป QR Code ของช่องทางนี้ (URL ถ้ามี)</label><input class="input" id="cQr" placeholder="https://... (ลิงก์รูปภาพ QR)"></div>
-      </div>
-      <button class="btn" style="width:100%" onclick="addContactChannel()">+ เพิ่มช่องทางติดต่อ</button>
+    </div>
+  </section>
 
-      <h2 style="margin-top:18px">รายการช่องทางปัจจุบัน (<span id="contactCount">0</span>)</h2>
-      <div id="contactList"></div>
-
-      <h2 style="margin-top:20px">สร้าง QR Code จากลิงก์</h2>
-      <div class="field">
-        <label>ข้อความหรือลิงก์ที่ต้องการทำเป็น QR Code</label>
-        <input class="input" id="qrGenInput" placeholder="เช่น ลิงก์ร้าน หรือลิงก์ช่องทางติดต่อ">
+  <!-- แท็บ 2: สีธีม -->
+  <section class="panel" id="panel-colors">
+    <div class="card">
+      <div class="card-title">
+        <span>ปรับสีธีมของร้าน (ส่งผลถึงหน้าบ้าน)</span>
+        <button class="btn btn-soft" onclick="resetColors()">คืนค่าสีเดิม</button>
       </div>
-      <button class="btn-soft" onclick="generateQrPreview()">สร้างรูป QR Code</button>
-      <div class="qr-preview" id="qrPreviewBox">
-        <span style="font-size:11px">กรอกลิงก์ด้านบนแล้วกด "สร้างรูป QR Code"</span>
-      </div>
-    </section>
+      <div class="grid-2" id="colorFields"></div>
+    </div>
+  </section>
 
-    <!-- 3. สินค้าและบริการ -->
-    <section class="card tab-panel hidden" id="panel-products">
-      <h2>เพิ่มสินค้า / บริการ</h2>
-      <div class="row2">
-        <div class="field"><label>ชื่อสินค้า / บริการ</label><input class="input" id="pName" placeholder="เช่น HEDY Pack"></div>
-        <div class="field"><label>ราคาเริ่มต้น (บาท)</label><input type="number" class="input" id="pPrice" placeholder="100"></div>
+  <!-- แท็บ 3: สินค้าและบริการ -->
+  <section class="panel" id="panel-products">
+    <div class="card">
+      <div class="card-title">
+        <span>รายการสินค้าและบริการ</span>
+        <button class="btn btn-primary" onclick="addProduct()">+ เพิ่มรายการ</button>
       </div>
-      <div class="field"><label>รายละเอียด</label><input class="input" id="pDesc" placeholder="รายละเอียดสินค้าหรือเรทราคา"></div>
-      <div class="field"><label>ลิงก์รูปภาพ (URL ถ้ามี)</label><input class="input" id="pImg" placeholder="https://..."></div>
-      <button class="btn" style="width:100%" onclick="addProduct()">+ เพิ่มรายการ</button>
+      <div id="productList"></div>
+    </div>
+  </section>
 
-      <h2 style="margin-top:20px">รายการทั้งหมด (<span id="prodCount">0</span>)</h2>
-      <div id="prodList"></div>
-    </section>
-
-    <!-- 4. คิวงาน -->
-    <section class="card tab-panel hidden" id="panel-queue">
-      <h2>เพิ่มคิวงานลูกค้า</h2>
-      <div class="row2">
-        <div class="field"><label>ชื่อลูกค้า</label><input class="input" id="qName" placeholder="เช่น คุณเอ"></div>
-        <div class="field"><label>ชื่องาน / รายการ</label><input class="input" id="qJob" placeholder="เช่น ออกแบบปก"></div>
+  <!-- แท็บ 4: เช็กคิวงาน -->
+  <section class="panel" id="panel-queue">
+    <div class="card">
+      <div class="card-title">
+        <span>รายการคิวงาน</span>
+        <button class="btn btn-primary" onclick="addQueueItem()">+ เพิ่มคิวงาน</button>
       </div>
-      <div class="row3">
-        <div class="field"><label>สถานะ</label>
-          <select class="select" id="qStatus">
-            <option value="wait">รอคิว</option>
-            <option value="doing">กำลังทำ</option>
-            <option value="done">เสร็จแล้ว</option>
-            <option value="sent">ส่งมอบแล้ว</option>
-          </select>
-        </div>
-        <div class="field"><label>กำหนดส่ง / หมายเหตุ</label><input class="input" id="qDue" placeholder="เช่น 22 ธ.ค."></div>
-        <div class="field"><label>&nbsp;</label><button class="btn" onclick="addQueue()">+ เพิ่มคิว</button></div>
-      </div>
-      <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px">
-        <input type="checkbox" id="qPaid"> ชำระเงินแล้ว
-      </label>
-
-      <h2 style="margin-top:18px">คิวงานทั้งหมด (<span id="queueCount">0</span>)</h2>
       <div id="queueList"></div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 5. ผลงาน (เพิ่มได้เรื่อยๆ) -->
-    <section class="card tab-panel hidden" id="panel-portfolio">
-      <h2>เพิ่มตัวอย่างผลงาน (เพิ่มได้เรื่อยๆ)</h2>
-      <div class="row2">
-        <div class="field"><label>ชื่อผลงาน (ไม่บังคับ)</label><input class="input" id="pfTitle" placeholder="เช่น ผลงาน 01 / ภาพจิบิ"></div>
-        <div class="field"><label>ลิงก์รูปภาพผลงาน (URL)</label><input class="input" id="pfUrl" placeholder="https://..."></div>
+  <!-- แท็บ 5: ผลงานและโมดูล -->
+  <section class="panel" id="panel-portfolio">
+    <div class="card">
+      <div class="card-title">หัวข้อส่วนต่างๆ บนหน้าบ้าน</div>
+      <div class="grid-2">
+        <div class="field"><label>หัวข้อช่องทางติดต่อ</label><input class="input" id="titleContact"></div>
+        <div class="field"><label>หัวข้อตัวอย่างผลงาน</label><input class="input" id="titlePortfolio"></div>
+        <div class="field"><label>หัวข้อสินค้าและบริการ</label><input class="input" id="titleProducts"></div>
+        <div class="field"><label>หัวข้อเช็กคิวงาน</label><input class="input" id="titleQueue"></div>
       </div>
-      <button class="btn" style="width:100%" onclick="addPortfolioItem()">+ เพิ่มผลงาน</button>
-
-      <h2 style="margin-top:18px">รายการผลงานทั้งหมด (<span id="pfCount">0</span>)</h2>
-      <div id="pfList"></div>
-    </section>
-
-    <!-- 6. เปิด-ปิด & โทนสี -->
-    <section class="card tab-panel hidden" id="panel-theme">
-      <h2>เปิด-ปิดหมวดต่างๆ บนหน้าร้าน</h2>
-      <div class="switch-row"><b>หมวดช่องทางการติดต่อ</b><input type="checkbox" id="fnContact"></div>
-      <div class="switch-row"><b>หมวดตัวอย่างผลงาน</b><input type="checkbox" id="fnPortfolio"></div>
-      <div class="switch-row"><b>หมวดสินค้าและบริการ</b><input type="checkbox" id="fnProducts"></div>
-      <div class="switch-row"><b>หมวดเช็กคิวงาน</b><input type="checkbox" id="fnQueue"></div>
-
-      <h2 style="margin-top:16px">เลือกโหมดสีเปล่าๆ หรือไล่สี (ตั้งแต่หัว / กลาง / ท้าย / การ์ด / ปุ่ม)</h2>
-
-      <!-- โซน 1: พื้นหลังส่วนหัว -->
-      <div class="zone-card">
-        <div class="zone-head">
-          <b>1. พื้นหลังส่วนหัว (Header / Top)</b>
-          <div class="mode-toggle" data-zone="top">
-            <button type="button" class="mode-btn active" data-mode="solid" onclick="setZoneMode('top','solid')">สีเปล่าๆ</button>
-            <button type="button" class="mode-btn" data-mode="gradient" onclick="setZoneMode('top','gradient')">ไล่สี</button>
-          </div>
-        </div>
-        <div class="zone-controls">
-          <div>
-            <label style="font-size:11px;display:block;margin-bottom:4px">สีที่ 1 (หลัก)</label>
-            <input type="color" id="topColor1" style="width:100%;height:32px;border:1px solid #d1d5db;border-radius:8px;padding:2px" oninput="updateZonePreviews()">
-          </div>
-          <div id="topGrad2Wrap" class="hidden">
-            <label style="font-size:11px;display:block;margin-bottom:4px">สีที่ 2 (ปลายทาง)</label>
-            <input type="color" id="topColor2" style="width:100%;height:32px;border:1px solid #d1d5db;border-radius:8px;padding:2px" oninput="updateZonePreviews()">
-          </div>
-          <div id="topAngleWrap" class="hidden">
-            <label style="font-size:11px;display:block;margin-bottom:4px">องศาการไล่สี</label>
-            <select class="select" id="topAngle" style="padding:6px 8px;font-size:12px" onchange="updateZonePreviews()">
-              <option value="180deg">บนลงล่าง (180°)</option>
-              <option value="90deg">ซ้ายไปขวา (90°)</option>
-              <option value="135deg">ทแยงมุม (135°)</option>
-              <option value="45deg">ทแยงขึ้น (45°)</option>
-              <option value="0deg">ล่างขึ้นบน (0°)</option>
-            </select>
-          </div>
-        </div>
-        <div class="swatch-preview" id="topPreview"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">เปิด-ปิดส่วนแสดงผลบนหน้าบ้าน</div>
+      <div class="check-row">
+        <label><input type="checkbox" id="fnContact"> ช่องทางติดต่อ</label>
+        <label><input type="checkbox" id="fnPortfolio"> ตัวอย่างผลงาน</label>
+        <label><input type="checkbox" id="fnProducts"> สินค้าและบริการ</label>
+        <label><input type="checkbox" id="fnQueue"> เช็กคิวงาน</label>
       </div>
-
-      <!-- โซน 2: พื้นหลังส่วนกลาง -->
-      <div class="zone-card">
-        <div class="zone-head">
-          <b>2. พื้นหลังส่วนกลาง (Middle / Body)</b>
-          <div class="mode-toggle" data-zone="mid">
-            <button type="button" class="mode-btn active" data-mode="solid" onclick="setZoneMode('mid','solid')">สีเปล่าๆ</button>
-            <button type="button" class="mode-btn" data-mode="gradient" onclick="setZoneMode('mid','gradient')">ไล่สี</button>
-          </div>
-        </div>
-        <div class="zone-controls">
-          <div>
-            <label style="font-size:11px;display:block;margin-bottom:4px">สีที่ 1 (หลัก)</label>
-            <input type="color" id="midColor1" style="width:100%;height:32px;border:1px solid #d1d5db;border-radius:8px;padding:2px" oninput="updateZonePreviews()">
-          </div>
-          <div id="midGrad2Wrap" class="hidden">
-            <label style="font-size:11px;display:block;margin-bottom:4px">สีที่ 2 (ปลายทาง)</label>
-            <input type="color" id="midColor2" style="width:100%;height:32px;border:1px solid #d1d5db;border-radius:8px;padding:2px" oninput="updateZonePreviews()">
-          </div>
-          <div id="midAngleWrap" class="hidden">
-            <label style="font-size:11px;display:block;margin-bottom:4px">องศาการไล่สี</label>
-            <select class="select" id="midAngle" style="padding:6px 8px;font-size:12px" onchange="updateZonePreviews()">
-              <option value="180deg">บนลงล่าง (180°)</option>
-              <option value="90deg">ซ้ายไปขวา (90°)</option>
-              <option value="135deg">ทแยงมุม (135°)</option>
-              <option value="45deg">ทแยงขึ้น (45°)</option>
-              <option value="0deg">ล่างขึ้นบน (0°)</option>
-            </select>
-          </div>
-        </div>
-        <div class="swatch-preview" id="midPreview"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">
+        <span>URL รูปตัวอย่างผลงาน</span>
+        <button class="btn btn-soft" onclick="addPortfolioSlot()">+ เพิ่มช่องรูป</button>
       </div>
+      <div id="portfolioList"></div>
+    </div>
+  </section>
+</div>
 
-      <!-- โซน 3: พื้นหลังส่วนท้าย -->
-      <div class="zone-card">
-        <div class="zone-head">
-          <b>3. พื้นหลังส่วนท้าย (Bottom / Footer)</b>
-          <div class="mode-toggle" data-zone="bot">
-            <button type="button" class="mode-btn active" data-mode="solid" onclick="setZoneMode('bot','solid')">สีเปล่าๆ</button>
-            <button type="button" class="mode-btn" data-mode="gradient" onclick="setZoneMode('bot','gradient')">ไล่สี</button>
-          </div>
-        </div>
-        <div class="zone-controls">
-          <div>
-            <label style="font-size:11px;display:block;margin-bottom:4px">สีที่ 1 (หลัก)</label>
-            <input type="color" id="botColor1" style="width:100%;height:32px;border:1px solid #d1d5db;border-radius:8px;padding:2px" oninput="updateZonePreviews()">
-          </div>
-          <div id="botGrad2Wrap" class="hidden">
-            <label style="font-size:11px;display:block;margin-bottom:4px">สีที่ 2 (ปลายทาง)</label>
-            <input type="color" id="botColor2" style="width:100%;height:32px;border:1px solid #d1d5db;border-radius:8px;padding:2px" oninput="updateZonePreviews()">
-          </div>
-          <div id="botAngleWrap" class="hidden">
-            <label style="font-size:11px;display:block;margin-bottom:4px">องศาการไล่สี</label>
-            <select class="select" id="botAngle" style="padding:6px 8px;font-size:12px" onchange="updateZonePreviews()">
-              <option value="180deg">บนลงล่าง (180°)</option>
-              <option value="90deg">ซ้ายไปขวา (90°)</option>
-              <option value="135deg">ทแยงมุม (135°)</option>
-              <option value="45deg">ทแยงขึ้น (45°)</option>
-              <option value="0deg">ล่างขึ้นบน (0°)</option>
-            </select>
-          </div>
-        </div>
-        <div class="swatch-preview" id="botPreview"></div>
-      </div>
-
-      <!-- โซน 4: การ์ดหน้าร้าน -->
-      <div class="zone-card">
-        <div class="zone-head">
-          <b>4. พื้นหลังการ์ดหน้าร้าน</b>
-          <div class="mode-toggle" data-zone="card">
-            <button type="button" class="mode-btn active" data-mode="solid" onclick="setZoneMode('card','solid')">สีเปล่าๆ</button>
-            <button type="button" class="mode-btn" data-mode="gradient" onclick="setZoneMode('card','gradient')">ไล่สี</button>
-          </div>
-        </div>
-        <div class="zone-controls">
-          <div>
-            <label style="font-size:11px;display:block;margin-bottom:4px">สีที่ 1 (หลัก)</label>
-            <input type="color" id="cardColor1" style="width:100%;height:32px;border:1px solid #d1d5db;border-radius:8px;padding:2px" oninput="updateZonePreviews()">
-          </div>
-          <div id="cardGrad2Wrap" class="hidden">
-            <label style="font-size:11px;display:block;margin-bottom:4px">สีที่ 2 (ปลายทาง)</label>
-            <input type="color" id="cardColor2" style="width:100%;height:32px;border:1px solid #d1d5db;border-radius:8px;padding:2px" oninput="updateZonePreviews()">
-          </div>
-          <div id="cardAngleWrap" class="hidden">
-            <label style="font-size:11px;display:block;margin-bottom:4px">องศาการไล่สี</label>
-            <select class="select" id="cardAngle" style="padding:6px 8px;font-size:12px" onchange="updateZonePreviews()">
-              <option value="180deg">บนลงล่าง (180°)</option>
-              <option value="90deg">ซ้ายไปขวา (90°)</option>
-              <option value="135deg">ทแยงมุม (135°)</option>
-              <option value="45deg">ทแยงขึ้น (45°)</option>
-              <option value="0deg">ล่างขึ้นบน (0°)</option>
-            </select>
-          </div>
-        </div>
-        <div class="swatch-preview" id="cardPreview"></div>
-      </div>
-
-      <!-- โซน 5: ปุ่มหลัก -->
-      <div class="zone-card">
-        <div class="zone-head">
-          <b>5. สีปุ่มหลัก / Accent</b>
-          <div class="mode-toggle" data-zone="btn">
-            <button type="button" class="mode-btn active" data-mode="solid" onclick="setZoneMode('btn','solid')">สีเปล่าๆ</button>
-            <button type="button" class="mode-btn" data-mode="gradient" onclick="setZoneMode('btn','gradient')">ไล่สี</button>
-          </div>
-        </div>
-        <div class="zone-controls">
-          <div>
-            <label style="font-size:11px;display:block;margin-bottom:4px">สีที่ 1 (หลัก)</label>
-            <input type="color" id="btnColor1" style="width:100%;height:32px;border:1px solid #d1d5db;border-radius:8px;padding:2px" oninput="updateZonePreviews()">
-          </div>
-          <div id="btnGrad2Wrap" class="hidden">
-            <label style="font-size:11px;display:block;margin-bottom:4px">สีที่ 2 (ปลายทาง)</label>
-            <input type="color" id="btnColor2" style="width:100%;height:32px;border:1px solid #d1d5db;border-radius:8px;padding:2px" oninput="updateZonePreviews()">
-          </div>
-          <div id="btnAngleWrap" class="hidden">
-            <label style="font-size:11px;display:block;margin-bottom:4px">องศาการไล่สี</label>
-            <select class="select" id="btnAngle" style="padding:6px 8px;font-size:12px" onchange="updateZonePreviews()">
-              <option value="135deg">ทแยงมุม (135°)</option>
-              <option value="90deg">ซ้ายไปขวา (90°)</option>
-              <option value="180deg">บนลงล่าง (180°)</option>
-              <option value="45deg">ทแยงขึ้น (45°)</option>
-              <option value="0deg">ล่างขึ้นบน (0°)</option>
-            </select>
-          </div>
-        </div>
-        <div class="swatch-preview" id="btnPreview"></div>
-      </div>
-
-      <h2 style="margin-top:16px">สีตัวหนังสือทุกจุด (เลือกเองได้)</h2>
-      <div class="color-grid">
-        <div class="color-box"><label>ตัวหนังสือหลัก</label><input type="color" id="cBrown"></div>
-        <div class="color-box"><label>ตัวหนังสือหัวข้อ / เข้ม</label><input type="color" id="cBrownDark"></div>
-        <div class="color-box"><label>ตัวหนังสือบนปุ่ม / แถบ</label><input type="color" id="cTextOnAccent"></div>
-      </div>
-
-      <h2 style="margin-top:16px">สีขอบ / กล่องย่อย / แถบต่างๆ (เลือกเองได้)</h2>
-      <div class="color-grid">
-        <div class="color-box"><label>สีขอบหลัก / ขอบอ่อน</label><input type="color" id="cMint"></div>
-        <div class="color-box"><label>พื้นหลังกล่อง / ช่องย่อย</label><input type="color" id="cCream"></div>
-        <div class="color-box"><label>สีแถบบันทึก / Toast</label><input type="color" id="cSurfaceBar"></div>
-      </div>
-
-      <h2 style="margin-top:16px">รหัสผ่านหลังบ้าน</h2>
-      <div class="field">
-        <label>รหัสผ่านเข้าหลังบ้าน</label>
-        <input class="input" id="adminPinInput" placeholder="hangji123">
-      </div>
-    </section>
-  </div>
-
-  <div class="save-bar">
-    <span>บันทึกเพื่ออัปเดตหน้าร้านทันที</span>
-    <button class="btn" onclick="saveStore()">บันทึกทั้งหมด</button>
-  </div>
+<div class="save-bar hidden" id="saveBar">
+  <span class="save-status" id="saveStatus">พร้อมบันทึกความน่ารัก ♡</span>
+  <button class="btn btn-primary save-btn" onclick="saveToFirestore()">บันทึกขึ้นหน้าบ้าน ♡</button>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -493,21 +299,35 @@ const firebaseConfig = {
   appId: "1:160102081168:web:8ac27c87699f300e082e15",
   measurementId: "G-HDDH17TEPZ"
 };
+
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 db.settings({ experimentalForceLongPolling: true, useFetchStreams: false });
 const docRef = db.collection("store").doc("config");
 
-const DEFAULT_THEME_CONFIG = {
-  top:  { mode: "solid", color1: "#d9f2e5", color2: "#bfe9d7", angle: "180deg" },
-  mid:  { mode: "solid", color1: "#f3fbf6", color2: "#e6f6ec", angle: "180deg" },
-  bot:  { mode: "solid", color1: "#fffaf3", color2: "#d9f2e5", angle: "180deg" },
-  card: { mode: "solid", color1: "#ffffff", color2: "#f3fbf6", angle: "180deg" },
-  btn:  { mode: "gradient", color1: "#91c9aa", color2: "#6fb08c", angle: "135deg" }
+const THEME_COLORS = {
+  mint: "#DCE9FA",
+  mint2: "#95BAEB",
+  mint3: "#930400",
+  mintAccent: "#95BAEB",
+  brown: "#A34D48",
+  brownDark: "#930400",
+  bgTop: "#FDFBF0",
+  bgMid: "#FDFBF0",
+  bgBot: "#FDFBF0"
 };
 
+const COLOR_LABELS = [
+  ["mint3", "สีหลักเข้ม (ปุ่ม/หัวข้อ)"],
+  ["mint2", "สีฟ้าพาสเทล (ขอบ/ไฮไลต์)"],
+  ["mint", "สีฟ้าอ่อน (พื้นหลังการ์ด)"],
+  ["brown", "สีน้ำตาลข้อความรอง"],
+  ["brownDark", "สีน้ำตาลเข้มข้อความหลัก"],
+  ["bgTop", "สีพื้นหลังหน้าเว็บ"]
+];
+
 const DEFAULT_DATA = {
-  adminPin: "hangji123",
+  adminPass: "hangji123",
   shopName: "Hang Ji",
   headerSub: "ONLINE STORE",
   shopBio: "Welcome to my little shop",
@@ -515,452 +335,362 @@ const DEFAULT_DATA = {
   coverTitle: "Hang Ji ♡",
   coverSub: "YOUR LITTLE ONLINE SHOP",
   footerText: "Thank you for visiting Hang Ji ♡\nHave a lovely day! ✿",
-  avatar: "", cover: "",
-  contactChannels: [
-    { id:"ch-line", title:"LINE", sub:"ทักแชทสอบถาม / สั่งซื้อ", value:"https://line.me", qr:"", enabled:true },
-    { id:"ch-fb", title:"Facebook", sub:"ทักแชทสอบถาม / สั่งซื้อ", value:"https://facebook.com", qr:"", enabled:true }
-  ],
-  portfolioItems: [],
-  colors: {
-    mint: "#bfe9d7",
-    mint2: "#91c9aa",
-    mint3: "#6fb08c",
-    brown: "#927966",
-    brownDark: "#5f4a3c",
-    textOnAccent: "#ffffff",
-    cream: "#fffaf3",
-    cardBg: "#ffffff",
-    surfaceBar: "#5f4a3c",
-    bgTop: "#d9f2e5",
-    bgMid: "#f3fbf6",
-    bgBot: "#fffaf3"
-  },
-  themeConfig: structuredClone(DEFAULT_THEME_CONFIG),
-  functions: { portfolio:true, products:true, queue:true, contact:true },
+  line: "https://line.me",
+  facebook: "https://facebook.com",
+  avatar: "",
+  cover: "",
+  portfolio: ["", "", "", ""],
+  colors: { ...THEME_COLORS },
+  functions: { payment: true, portfolio: true, products: true, queue: true, contact: true },
   products: [],
-  queue: []
+  queue: [],
+  titles: {
+    products: "สินค้าและบริการ",
+    portfolio: "ตัวอย่างผลงาน",
+    queue: "เช็กคิวงาน",
+    contact: "ช่องทางการติดต่อ ♡"
+  }
 };
 
-const Q_LABELS = { wait:"รอคิว", doing:"กำลังทำ", done:"เสร็จแล้ว", sent:"ส่งมอบแล้ว" };
-let STATE = structuredClone(DEFAULT_DATA);
-let zoneModes = {
-  top: DEFAULT_THEME_CONFIG.top.mode,
-  mid: DEFAULT_THEME_CONFIG.mid.mode,
-  bot: DEFAULT_THEME_CONFIG.bot.mode,
-  card: DEFAULT_THEME_CONFIG.card.mode,
-  btn: DEFAULT_THEME_CONFIG.btn.mode
-};
+let DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+let AUTHED = false;
+try { AUTHED = sessionStorage.getItem("hj_auth") === "1"; } catch(e){}
+
 const $ = id => document.getElementById(id);
+const escAttr = v => String(v ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 
 function showToast(msg){
-  const t = $("toast"); t.textContent = msg; t.classList.add("show");
-  setTimeout(()=>t.classList.remove("show"), 2400);
-}
-function esc(s){
-  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2500);
 }
 
-function buildZoneCss(zone){
-  const mode = zoneModes[zone] || "solid";
-  const c1 = $(zone + "Color1")?.value || "#ffffff";
-  const c2 = $(zone + "Color2")?.value || c1;
-  const angle = $(zone + "Angle")?.value || "180deg";
-  if (mode === "gradient") {
-    return `linear-gradient(${angle}, ${c1}, ${c2})`;
+function setAuthState(ok){
+  AUTHED = ok;
+  try { sessionStorage.setItem("hj_auth", ok ? "1" : "0"); } catch(e){}
+  $("lockScreen").classList.toggle("hidden", ok);
+  $("adminApp").classList.toggle("hidden", !ok);
+  $("saveBar").classList.toggle("hidden", !ok);
+}
+
+function unlockAdmin(){
+  const input = $("loginPass").value.trim();
+  const expected = String(DATA.adminPass || DEFAULT_DATA.adminPass).trim();
+  if(input === expected){
+    setAuthState(true);
+    fillForm();
+    showToast("เข้าสู่ระบบหลังบ้านแล้ว ♡");
+  } else {
+    showToast("รหัสผ่านไม่ถูกต้องค่ะ");
   }
-  return c1;
 }
 
-function setZoneMode(zone, mode){
-  zoneModes[zone] = mode;
-  const toggleWrap = document.querySelector(`.mode-toggle[data-zone="${zone}"]`);
-  if (toggleWrap) {
-    toggleWrap.querySelectorAll(".mode-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.mode === mode);
-    });
-  }
-  const isGrad = mode === "gradient";
-  $(zone + "Grad2Wrap")?.classList.toggle("hidden", !isGrad);
-  $(zone + "AngleWrap")?.classList.toggle("hidden", !isGrad);
-  updateZonePreviews();
+function logoutAdmin(){
+  setAuthState(false);
+  $("loginPass").value = "";
+  showToast("ออกจากระบบแล้ว");
 }
 
-function updateZonePreviews(){
-  ["top", "mid", "bot", "card", "btn"].forEach(zone => {
-    const prev = $(zone + "Preview");
-    if (prev) prev.style.background = buildZoneCss(zone);
-  });
-}
-
-function login(){
-  if ($("pinInput").value.trim() !== (STATE.adminPin || "hangji123")) {
-    return showToast("รหัสผ่านไม่ถูกต้องค่ะ");
-  }
-  sessionStorage.setItem("hangji_admin_auth", "1");
-  $("loginScreen").classList.add("hidden");
-  $("adminApp").classList.remove("hidden");
-  fillForm();
-}
-function logout(){
-  sessionStorage.removeItem("hangji_admin_auth");
-  location.reload();
-}
-
-docRef.onSnapshot(snap => {
-  if (snap.exists) {
-    const d = snap.data();
-    let channels = Array.isArray(d.contactChannels) ? d.contactChannels : null;
-    if (!channels && (d.line || d.facebook)) {
-      channels = [
-        ...(d.line ? [{ id:"ch-line", title:"LINE", sub:"ทักแชทสอบถาม / สั่งซื้อ", value:d.line, qr:"", enabled:true }] : []),
-        ...(d.facebook ? [{ id:"ch-fb", title:"Facebook", sub:"ทักแชทสอบถาม / สั่งซื้อ", value:d.facebook, qr:"", enabled:true }] : [])
-      ];
-    }
-    const pfItems = Array.isArray(d.portfolioItems)
-      ? d.portfolioItems
-      : (Array.isArray(d.portfolio) ? d.portfolio.filter(Boolean).map((url, idx) => ({
-          id:"pf-" + idx, title:`ตัวอย่างงาน 0${idx + 1}`, url, enabled:true
-        })) : []);
-
-    const mergedColors = { ...DEFAULT_DATA.colors, ...(d.colors || {}) };
-    const mergedTheme = {
-      top:  { ...DEFAULT_THEME_CONFIG.top,  color1: mergedColors.bgTop,  ...(d.themeConfig?.top || {}) },
-      mid:  { ...DEFAULT_THEME_CONFIG.mid,  color1: mergedColors.bgMid,  ...(d.themeConfig?.mid || {}) },
-      bot:  { ...DEFAULT_THEME_CONFIG.bot,  color1: mergedColors.bgBot,  ...(d.themeConfig?.bot || {}) },
-      card: { ...DEFAULT_THEME_CONFIG.card, color1: mergedColors.cardBg, ...(d.themeConfig?.card || {}) },
-      btn:  { ...DEFAULT_THEME_CONFIG.btn,  color1: mergedColors.mint2, color2: mergedColors.mint3, ...(d.themeConfig?.btn || {}) }
-    };
-
-    STATE = {
-      ...DEFAULT_DATA,
-      ...d,
-      contactChannels: channels || [],
-      portfolioItems: pfItems,
-      colors: mergedColors,
-      themeConfig: mergedTheme,
-      functions: { ...DEFAULT_DATA.functions, ...(d.functions || {}) },
-      products: Array.isArray(d.products) ? d.products : [],
-      queue: Array.isArray(d.queue) ? d.queue : []
-    };
-  }
-  $("syncStatus").textContent = "ซิงก์แล้ว · Firestore";
-  if (sessionStorage.getItem("hangji_admin_auth")) fillForm();
-}, err => {
-  $("syncStatus").textContent = "เชื่อมต่อผิดพลาด";
-  console.error(err);
+$("loginBtn").addEventListener("click", unlockAdmin);
+$("loginPass").addEventListener("keydown", e => {
+  if(e.key === "Enter") unlockAdmin();
 });
 
+function switchTab(tab){
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
+}
+
+function renderColorInputs(){
+  const c = { ...THEME_COLORS, ...(DATA.colors || {}) };
+  $("colorFields").innerHTML = COLOR_LABELS.map(([k, lbl]) => `
+    <div class="field">
+      <label>${lbl}</label>
+      <div class="color-row">
+        <input type="color" class="color-picker" data-ck="${k}" value="${escAttr(/^#[0-9a-fA-F]{6}$/.test(c[k]) ? c[k] : THEME_COLORS[k])}">
+        <input type="text" class="input color-hex" data-ck="${k}" value="${escAttr(c[k] || THEME_COLORS[k])}">
+      </div>
+    </div>
+  `).join("");
+
+  document.querySelectorAll("#colorFields .color-picker").forEach(p => {
+    p.addEventListener("input", () => {
+      const hex = p.parentElement.querySelector(".color-hex");
+      if(hex) hex.value = p.value.toUpperCase();
+    });
+  });
+  document.querySelectorAll("#colorFields .color-hex").forEach(h => {
+    h.addEventListener("input", () => {
+      const picker = h.parentElement.querySelector(".color-picker");
+      if(picker && /^#[0-9a-fA-F]{6}$/.test(h.value.trim())) picker.value = h.value.trim();
+    });
+  });
+}
+
+function readColorsFromDOM(){
+  const c = { ...THEME_COLORS, ...(DATA.colors || {}) };
+  document.querySelectorAll("#colorFields .color-hex").forEach(i => {
+    const val = i.value.trim();
+    c[i.dataset.ck] = val || THEME_COLORS[i.dataset.ck];
+  });
+  c.bgMid = c.bgTop;
+  c.bgBot = c.bgTop;
+  c.mintAccent = c.mint2;
+  return c;
+}
+
+function resetColors(){
+  DATA.colors = { ...THEME_COLORS };
+  renderColorInputs();
+  showToast("คืนค่าสีธีมเดิมแล้ว (กดบันทึกเพื่ออัปเดต)");
+}
+
 function fillForm(){
-  $("shopName").value = STATE.shopName || "";
-  $("headerSub").value = STATE.headerSub || "";
-  $("shopBio").value = STATE.shopBio || "";
-  $("openStatus").value = STATE.openStatus || "";
-  $("coverTitle").value = STATE.coverTitle || "";
-  $("coverSub").value = STATE.coverSub || "";
-  $("avatar").value = STATE.avatar || "";
-  $("cover").value = STATE.cover || "";
-  $("footerText").value = STATE.footerText || "";
+  $("adminPass").value = DATA.adminPass || DEFAULT_DATA.adminPass;
+  $("shopName").value = DATA.shopName || "";
+  $("headerSub").value = DATA.headerSub || "";
+  $("shopBio").value = DATA.shopBio || "";
+  $("openStatus").value = DATA.openStatus || "";
+  $("coverTitle").value = DATA.coverTitle || "";
+  $("coverSub").value = DATA.coverSub || "";
+  $("footerText").value = DATA.footerText || "";
+  $("line").value = DATA.line || "";
+  $("facebook").value = DATA.facebook || "";
+  $("avatar").value = DATA.avatar || "";
+  $("cover").value = DATA.cover || "";
 
-  $("fnContact").checked = STATE.functions?.contact !== false;
-  $("fnPortfolio").checked = STATE.functions?.portfolio !== false;
-  $("fnProducts").checked = STATE.functions?.products !== false;
-  $("fnQueue").checked = STATE.functions?.queue !== false;
+  $("titleContact").value = DATA.titles?.contact || "ช่องทางการติดต่อ ♡";
+  $("titlePortfolio").value = DATA.titles?.portfolio || "ตัวอย่างผลงาน";
+  $("titleProducts").value = DATA.titles?.products || "สินค้าและบริการ";
+  $("titleQueue").value = DATA.titles?.queue || "เช็กคิวงาน";
 
-  const tc = STATE.themeConfig || DEFAULT_THEME_CONFIG;
-  ["top", "mid", "bot", "card", "btn"].forEach(zone => {
-    const cfg = tc[zone] || DEFAULT_THEME_CONFIG[zone];
-    $(zone + "Color1").value = cfg.color1 || DEFAULT_THEME_CONFIG[zone].color1;
-    $(zone + "Color2").value = cfg.color2 || DEFAULT_THEME_CONFIG[zone].color2;
-    $(zone + "Angle").value = cfg.angle || DEFAULT_THEME_CONFIG[zone].angle;
-    setZoneMode(zone, cfg.mode === "gradient" ? "gradient" : "solid");
-  });
+  $("fnContact").checked = DATA.functions?.contact !== false;
+  $("fnPortfolio").checked = DATA.functions?.portfolio !== false;
+  $("fnProducts").checked = DATA.functions?.products !== false;
+  $("fnQueue").checked = DATA.functions?.queue !== false;
 
-  const col = STATE.colors || DEFAULT_DATA.colors;
-  $("cMint").value = col.mint || DEFAULT_DATA.colors.mint;
-  $("cBrown").value = col.brown || DEFAULT_DATA.colors.brown;
-  $("cBrownDark").value = col.brownDark || DEFAULT_DATA.colors.brownDark;
-  $("cTextOnAccent").value = col.textOnAccent || DEFAULT_DATA.colors.textOnAccent;
-  $("cCream").value = col.cream || DEFAULT_DATA.colors.cream;
-  $("cSurfaceBar").value = col.surfaceBar || DEFAULT_DATA.colors.surfaceBar;
-
-  $("adminPinInput").value = STATE.adminPin || "hangji123";
-  updateZonePreviews();
-
-  renderContactsAdmin();
+  renderColorInputs();
   renderProductsAdmin();
   renderQueueAdmin();
   renderPortfolioAdmin();
 }
 
-function switchTab(name){
-  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
-  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "panel-" + name));
-}
-
-function addContactChannel(){
-  const title = $("cTitle").value.trim();
-  const sub = $("cSub").value.trim();
-  const value = $("cValue").value.trim();
-  const qr = $("cQr").value.trim();
-  if (!title && !value && !qr) return showToast("กรอกข้อมูลช่องทางก่อนนะคะ");
-  STATE.contactChannels.push({
-    id: "ch-" + Date.now(),
-    title: title || "ช่องทางติดต่อ",
-    sub, value, qr, enabled: true
-  });
-  $("cTitle").value = $("cSub").value = $("cValue").value = $("cQr").value = "";
-  renderContactsAdmin();
-  saveStore("เพิ่มช่องทางติดต่อแล้ว ♡");
-}
-
-function toggleContactChannel(idx){
-  STATE.contactChannels[idx].enabled = STATE.contactChannels[idx].enabled === false ? true : false;
-  renderContactsAdmin();
-  saveStore("อัปเดตการแสดงผลช่องทางแล้ว");
-}
-
-function deleteContactChannel(idx){
-  STATE.contactChannels.splice(idx, 1);
-  renderContactsAdmin();
-  saveStore("ลบช่องทางติดต่อแล้ว");
-}
-
-function renderContactsAdmin(){
-  const list = STATE.contactChannels || [];
-  $("contactCount").textContent = list.length;
-  $("contactList").innerHTML = list.length ? list.map((c, i) => `
-    <div class="list-item">
-      <div class="item-meta">
-        <b>${esc(c.title)} ${c.qr ? "· [มี QR]" : ""}</b>
-        <small>${esc(c.sub || "")} ${c.value ? "— " + esc(c.value) : ""}</small>
-        <small style="color:${c.enabled === false ? '#b91c1c' : '#111111'};font-weight:500">
-          ${c.enabled === false ? "ซ่อนอยู่บนหน้าร้าน" : "แสดงบนหน้าร้าน"}
-        </small>
-      </div>
-      <div class="item-actions">
-        <button class="btn-soft" onclick="toggleContactChannel(${i})">${c.enabled === false ? "เอาขึ้น" : "ซ่อน"}</button>
-        <button class="btn-danger" onclick="deleteContactChannel(${i})">ลบ</button>
-      </div>
-    </div>
-  `).join("") : `<p style="font-size:12px;text-align:center">ไม่มีช่องทางติดต่อบนหน้าร้าน</p>`;
-}
-
-function generateQrPreview(){
-  const text = $("qrGenInput").value.trim() || location.origin + "/index.html";
-  const src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(text);
-  $("qrPreviewBox").innerHTML = `
-    <img src="${esc(src)}" alt="QR Code">
-    <span style="font-size:11px;word-break:break-all;text-align:center">${esc(text)}</span>
-    <button class="btn-soft" onclick="navigator.clipboard?.writeText('${esc(src)}').then(()=>showToast('คัดลอกลิงก์รูป QR แล้ว'))">คัดลอกลิงก์รูป QR</button>
-  `;
-}
-
-function addProduct(){
-  const name = $("pName").value.trim();
-  const price = Number($("pPrice").value || 0);
-  const desc = $("pDesc").value.trim();
-  const img = $("pImg").value.trim();
-  if (!name) return showToast("กรอกชื่อสินค้าก่อนนะคะ");
-  STATE.products.unshift({ id: Date.now().toString(), name, price, desc, img, on: true });
-  $("pName").value = $("pPrice").value = $("pDesc").value = $("pImg").value = "";
-  renderProductsAdmin();
-  saveStore("เพิ่มรายการแล้ว ♡");
-}
-
-function toggleProduct(idx){
-  STATE.products[idx].on = STATE.products[idx].on === false ? true : false;
-  renderProductsAdmin();
-  saveStore("อัปเดตสถานะแล้ว");
-}
-
-function deleteProduct(idx){
-  STATE.products.splice(idx, 1);
-  renderProductsAdmin();
-  saveStore("ลบรายการแล้ว");
-}
-
-function renderProductsAdmin(){
-  const list = STATE.products || [];
-  $("prodCount").textContent = list.length;
-  $("prodList").innerHTML = list.length ? list.map((p, i) => `
-    <div class="list-item">
-      <div class="item-meta">
-        <b>${esc(p.name)} · ฿${Number(p.price||0).toLocaleString()}</b>
-        <small>${esc(p.desc || "-")}</small>
-        <small style="color:${p.on === false ? '#b91c1c' : '#111111'};font-weight:500">
-          ${p.on === false ? "ซ่อนอยู่" : "แสดงอยู่"}
-        </small>
-      </div>
-      <div class="item-actions">
-        <button class="btn-soft" onclick="toggleProduct(${i})">${p.on === false ? "เอาขึ้น" : "ซ่อน"}</button>
-        <button class="btn-danger" onclick="deleteProduct(${i})">ลบ</button>
-      </div>
-    </div>
-  `).join("") : `<p style="font-size:12px;text-align:center">ยังไม่มีสินค้า/บริการ</p>`;
-}
-
-function addQueue(){
-  const name = $("qName").value.trim();
-  const job = $("qJob").value.trim();
-  const status = $("qStatus").value;
-  const due = $("qDue").value.trim();
-  const paid = $("qPaid").checked;
-  if (!name || !job) return showToast("กรอกชื่อลูกค้าและชื่องานก่อนนะคะ");
-  STATE.queue.unshift({ id: Date.now().toString(), name, job, status, due, paid });
-  $("qName").value = $("qJob").value = $("qDue").value = "";
-  $("qPaid").checked = false;
-  renderQueueAdmin();
-  saveStore("เพิ่มคิวงานแล้ว ♡");
-}
-
-function updateQueueStatus(idx, status){
-  STATE.queue[idx].status = status;
-  saveStore("เปลี่ยนสถานะคิวแล้ว");
-}
-
-function toggleQueuePaid(idx){
-  STATE.queue[idx].paid = !STATE.queue[idx].paid;
-  renderQueueAdmin();
-  saveStore("อัปเดตสถานะการชำระเงินแล้ว");
-}
-
-function deleteQueue(idx){
-  STATE.queue.splice(idx, 1);
-  renderQueueAdmin();
-  saveStore("ลบคิวงานแล้ว");
-}
-
-function renderQueueAdmin(){
-  const list = STATE.queue || [];
-  $("queueCount").textContent = list.length;
-  $("queueList").innerHTML = list.length ? list.map((q, i) => `
-    <div class="list-item">
-      <div class="item-meta">
-        <b>${esc(q.name)} · ${esc(q.job)}</b>
-        <small>${q.due ? "กำหนดส่ง: " + esc(q.due) + " · " : ""}${q.paid ? "ชำระเงินแล้ว" : "ยังไม่ชำระ"}</small>
-      </div>
-      <div class="item-actions">
-        <select class="select" style="width:auto;padding:6px 8px;font-size:11px" onchange="updateQueueStatus(${i}, this.value)">
-          ${Object.entries(Q_LABELS).map(([k, v]) => `<option value="${k}" ${q.status===k?"selected":""}>${v}</option>`).join("")}
-        </select>
-        <button class="btn-soft" onclick="toggleQueuePaid(${i})">${q.paid ? "จ่ายแล้ว" : "ติ๊กจ่าย"}</button>
-        <button class="btn-danger" onclick="deleteQueue(${i})">ลบ</button>
-      </div>
-    </div>
-  `).join("") : `<p style="font-size:12px;text-align:center">ยังไม่มีคิวงาน</p>`;
-}
-
-function addPortfolioItem(){
-  const title = $("pfTitle").value.trim();
-  const url = $("pfUrl").value.trim();
-  if (!url) return showToast("กรอกลิงก์รูปภาพผลงานก่อนนะคะ");
-  STATE.portfolioItems.push({
-    id: "pf-" + Date.now(),
-    title: title || `ผลงาน ${STATE.portfolioItems.length + 1}`,
-    url,
-    enabled: true
-  });
-  $("pfTitle").value = $("pfUrl").value = "";
-  renderPortfolioAdmin();
-  saveStore("เพิ่มผลงานแล้ว ♡");
-}
-
-function togglePortfolioItem(idx){
-  STATE.portfolioItems[idx].enabled = STATE.portfolioItems[idx].enabled === false ? true : false;
-  renderPortfolioAdmin();
-  saveStore("อัปเดตการแสดงผลผลงานแล้ว");
-}
-
-function deletePortfolioItem(idx){
-  STATE.portfolioItems.splice(idx, 1);
-  renderPortfolioAdmin();
-  saveStore("ลบผลงานแล้ว");
-}
-
-function renderPortfolioAdmin(){
-  const list = STATE.portfolioItems || [];
-  $("pfCount").textContent = list.length;
-  $("pfList").innerHTML = list.length ? list.map((item, i) => `
-    <div class="list-item">
-      <div class="item-meta">
-        <b>${esc(item.title || "ผลงาน")}</b>
-        <small>${esc(item.url || "")}</small>
-        <small style="color:${item.enabled === false ? '#b91c1c' : '#111111'};font-weight:500">
-          ${item.enabled === false ? "ซ่อนอยู่บนหน้าร้าน" : "แสดงบนหน้าร้าน"}
-        </small>
-      </div>
-      <div class="item-actions">
-        <button class="btn-soft" onclick="togglePortfolioItem(${i})">${item.enabled === false ? "เอาขึ้น" : "ซ่อน"}</button>
-        <button class="btn-danger" onclick="deletePortfolioItem(${i})">ลบ</button>
-      </div>
-    </div>
-  `).join("") : `<p style="font-size:12px;text-align:center">ยังไม่มีผลงาน (เพิ่มได้เรื่อยๆ)</p>`;
-}
-
-function saveStore(customMsg){
-  const nextThemeConfig = {};
-  ["top", "mid", "bot", "card", "btn"].forEach(zone => {
-    const mode = zoneModes[zone] || "solid";
-    const c1 = $(zone + "Color1").value;
-    const c2 = $(zone + "Color2").value;
-    const angle = $(zone + "Angle").value;
-    nextThemeConfig[zone] = {
-      mode,
-      color1: c1,
-      color2: c2,
-      angle,
-      css: buildZoneCss(zone)
-    };
-  });
-
-  const payload = {
-    ...STATE,
-    adminPin: ($("adminPinInput").value || "hangji123").trim(),
+function readForm(){
+  readProductsFromDOM();
+  readQueueFromDOM();
+  readPortfolioFromDOM();
+  return {
+    ...DATA,
+    adminPass: $("adminPass").value.trim() || DEFAULT_DATA.adminPass,
     shopName: $("shopName").value.trim() || "Hang Ji",
-    headerSub: $("headerSub").value.trim(),
+    headerSub: $("headerSub").value.trim() || "ONLINE STORE",
     shopBio: $("shopBio").value.trim(),
-    openStatus: $("openStatus").value.trim(),
-    coverTitle: $("coverTitle").value.trim(),
-    coverSub: $("coverSub").value.trim(),
+    openStatus: $("openStatus").value.trim() || "OPEN FOR ORDER",
+    coverTitle: $("coverTitle").value.trim() || "Hang Ji ♡",
+    coverSub: $("coverSub").value.trim() || "YOUR LITTLE ONLINE SHOP",
+    footerText: $("footerText").value,
+    line: $("line").value.trim(),
+    facebook: $("facebook").value.trim(),
     avatar: $("avatar").value.trim(),
     cover: $("cover").value.trim(),
-    footerText: $("footerText").value,
-    portfolioItems: STATE.portfolioItems || [],
+    colors: readColorsFromDOM(),
+    titles: {
+      contact: $("titleContact").value.trim() || "ช่องทางการติดต่อ ♡",
+      portfolio: $("titlePortfolio").value.trim() || "ตัวอย่างผลงาน",
+      products: $("titleProducts").value.trim() || "สินค้าและบริการ",
+      queue: $("titleQueue").value.trim() || "เช็กคิวงาน"
+    },
     functions: {
+      ...(DATA.functions || {}),
       contact: $("fnContact").checked,
       portfolio: $("fnPortfolio").checked,
       products: $("fnProducts").checked,
       queue: $("fnQueue").checked
     },
-    themeConfig: nextThemeConfig,
-    colors: {
-      ...STATE.colors,
-      mint: $("cMint").value,
-      mint2: nextThemeConfig.btn.color1,
-      mint3: nextThemeConfig.btn.color2,
-      brown: $("cBrown").value,
-      brownDark: $("cBrownDark").value,
-      textOnAccent: $("cTextOnAccent").value,
-      cream: $("cCream").value,
-      cardBg: nextThemeConfig.card.color1,
-      surfaceBar: $("cSurfaceBar").value,
-      bgTop: nextThemeConfig.top.color1,
-      bgMid: nextThemeConfig.mid.color1,
-      bgBot: nextThemeConfig.bot.color1
-    }
+    products: DATA.products,
+    queue: DATA.queue,
+    portfolio: DATA.portfolio
   };
-  STATE = payload;
-  docRef.set(payload, { merge: true })
-    .then(() => showToast(customMsg || "บันทึกข้อมูลเรียบร้อยแล้ว ♡"))
-    .catch(err => { console.error(err); showToast("บันทึกไม่สำเร็จ ตรวจสอบสิทธิ์ Firestore"); });
 }
 
-if (sessionStorage.getItem("hangji_admin_auth")) {
-  $("loginScreen").classList.add("hidden");
-  $("adminApp").classList.remove("hidden");
-  fillForm();
+function renderProductsAdmin(){
+  const box = $("productList");
+  if(!DATA.products.length){
+    box.innerHTML = `<p style="font-size:13px;color:var(--brown)">ยังไม่มีสินค้า กดปุ่ม "+ เพิ่มรายการ" เพื่อเริ่มต้นได้เลย</p>`;
+    return;
+  }
+  box.innerHTML = DATA.products.map((p, idx) => `
+    <div class="list-item">
+      <div class="list-item-head">
+        <span class="badge">สินค้า #${idx + 1}</span>
+        <button class="btn btn-danger" onclick="removeItem('products', ${idx})">ลบ</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>ชื่อสินค้า/บริการ</label><input class="input p-name" value="${escAttr(p.name)}"></div>
+        <div class="field"><label>ราคาเริ่มต้น (บาท)</label><input class="input p-price" type="number" min="0" value="${Number(p.price || 0)}"></div>
+      </div>
+      <div class="field"><label>คำอธิบายสั้นๆ</label><input class="input p-desc" value="${escAttr(p.desc)}"></div>
+      <div class="field"><label>URL รูปภาพสินค้า</label><input class="input p-img" value="${escAttr(p.img)}" placeholder="https://..."></div>
+      <div class="check-row"><label><input type="checkbox" class="p-on" ${p.on !== false ? "checked" : ""}> แสดงบนหน้าบ้าน</label></div>
+    </div>
+  `).join("");
 }
-$("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+
+function readProductsFromDOM(){
+  DATA.products = [...document.querySelectorAll("#productList .list-item")].map(el => ({
+    name: el.querySelector(".p-name").value.trim(),
+    price: Number(el.querySelector(".p-price").value || 0),
+    desc: el.querySelector(".p-desc").value.trim(),
+    img: el.querySelector(".p-img").value.trim(),
+    on: el.querySelector(".p-on").checked
+  }));
+}
+
+function renderQueueAdmin(){
+  const box = $("queueList");
+  if(!DATA.queue.length){
+    box.innerHTML = `<p style="font-size:13px;color:var(--brown)">ยังไม่มีคิวงาน กดปุ่ม "+ เพิ่มคิวงาน" ได้เลย</p>`;
+    return;
+  }
+  box.innerHTML = DATA.queue.map((q, idx) => `
+    <div class="list-item">
+      <div class="list-item-head">
+        <span class="badge">คิว #${idx + 1}</span>
+        <button class="btn btn-danger" onclick="removeItem('queue', ${idx})">ลบ</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>ชื่อลูกค้า</label><input class="input q-name" value="${escAttr(q.name)}"></div>
+        <div class="field"><label>ชื่องาน / รายการ</label><input class="input q-job" value="${escAttr(q.job)}"></div>
+        <div class="field">
+          <label>สถานะคิว</label>
+          <select class="select q-status">
+            <option value="wait" ${q.status === "wait" ? "selected" : ""}>รอคิว</option>
+            <option value="doing" ${q.status === "doing" ? "selected" : ""}>กำลังทำ</option>
+            <option value="done" ${q.status === "done" ? "selected" : ""}>เสร็จแล้ว</option>
+            <option value="sent" ${q.status === "sent" ? "selected" : ""}>ส่งมอบแล้ว</option>
+          </select>
+        </div>
+        <div class="field"><label>กำหนดส่ง (ถ้ามี)</label><input class="input q-due" value="${escAttr(q.due || "")}" placeholder="เช่น 20 ธ.ค."></div>
+      </div>
+      <div class="check-row"><label><input type="checkbox" class="q-paid" ${q.paid ? "checked" : ""}> ชำระเงินแล้ว</label></div>
+    </div>
+  `).join("");
+}
+
+function readQueueFromDOM(){
+  DATA.queue = [...document.querySelectorAll("#queueList .list-item")].map(el => ({
+    name: el.querySelector(".q-name").value.trim(),
+    job: el.querySelector(".q-job").value.trim(),
+    status: el.querySelector(".q-status").value,
+    due: el.querySelector(".q-due").value.trim(),
+    paid: el.querySelector(".q-paid").checked
+  }));
+}
+
+function renderPortfolioAdmin(){
+  const list = Array.isArray(DATA.portfolio) && DATA.portfolio.length ? DATA.portfolio : ["","","",""];
+  $("portfolioList").innerHTML = list.map((url, idx) => `
+    <div class="field">
+      <label>ผลงานช่องที่ ${idx + 1}</label>
+      <div style="display:flex;gap:8px">
+        <input class="input pf-url" value="${escAttr(url)}" placeholder="https://...">
+        <button class="btn btn-danger" onclick="removeItem('portfolio', ${idx})">ลบ</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function readPortfolioFromDOM(){
+  DATA.portfolio = [...document.querySelectorAll("#portfolioList .pf-url")].map(i => i.value.trim());
+}
+
+function addProduct(){ readProductsFromDOM(); DATA.products.push({ name:"รายการใหม่", price:99, desc:"รายละเอียดสินค้า", img:"", on:true }); renderProductsAdmin(); }
+function addQueueItem(){ readQueueFromDOM(); DATA.queue.unshift({ name:"", job:"", status:"wait", due:"", paid:false }); renderQueueAdmin(); }
+function addPortfolioSlot(){ readPortfolioFromDOM(); DATA.portfolio.push(""); renderPortfolioAdmin(); }
+function removeItem(type, idx){
+  if(type === "products"){ readProductsFromDOM(); DATA.products.splice(idx, 1); renderProductsAdmin(); }
+  else if(type === "queue"){ readQueueFromDOM(); DATA.queue.splice(idx, 1); renderQueueAdmin(); }
+  else { readPortfolioFromDOM(); DATA.portfolio.splice(idx, 1); renderPortfolioAdmin(); }
+}
+
+async function saveToFirestore(){
+  const payload = readForm();
+  $("saveStatus").textContent = "กำลังบันทึกความน่ารัก...";
+  try {
+    await docRef.set(payload, { merge: true });
+    DATA = payload;
+    $("saveStatus").textContent = "บันทึกสำเร็จแล้ว ♡";
+    showToast("อัปเดตข้อมูลขึ้นหน้าบ้านเรียบร้อยแล้ว");
+  } catch(err){
+    console.error(err);
+    $("saveStatus").textContent = "บันทึกไม่สำเร็จ (ลองใหม่อีกครั้งนะ)";
+    showToast("เกิดข้อผิดพลาดในการบันทึก");
+  }
+}
+
+function exportJSON(){
+  const data = readForm();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  a.download = "hang-ji-store-backup.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("ดาวน์โหลดไฟล์สำรองแล้ว");
+}
+
+function importJSON(e){
+  const file = e.target.files?.[0];
+  if(!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const p = JSON.parse(r.result);
+      DATA = {
+        ...DEFAULT_DATA,
+        ...p,
+        colors: { ...THEME_COLORS, ...(p.colors || {}) },
+        titles: { ...DEFAULT_DATA.titles, ...(p.titles || {}) },
+        functions: { ...DEFAULT_DATA.functions, ...(p.functions || {}) },
+        products: Array.isArray(p.products) ? p.products : [],
+        queue: Array.isArray(p.queue) ? p.queue : [],
+        portfolio: Array.isArray(p.portfolio) ? p.portfolio : ["","","",""]
+      };
+      fillForm();
+      showToast("นำเข้าข้อมูลเรียบร้อย (กดบันทึกเพื่ออัปเดตหน้าบ้าน)");
+    } catch {
+      showToast("ไฟล์ JSON ไม่ถูกต้อง");
+    }
+  };
+  r.readAsText(file);
+  e.target.value = "";
+}
+
+setAuthState(AUTHED);
+
+docRef.get().then(snap => {
+  if(snap.exists){
+    const d = snap.data();
+    DATA = {
+      ...DEFAULT_DATA,
+      ...d,
+      colors: { ...THEME_COLORS, ...(d.colors || {}) },
+      titles: { ...DEFAULT_DATA.titles, ...(d.titles || {}) },
+      functions: { ...DEFAULT_DATA.functions, ...(d.functions || {}) },
+      products: Array.isArray(d.products) ? d.products : [],
+      queue: Array.isArray(d.queue) ? d.queue : [],
+      portfolio: Array.isArray(d.portfolio) ? d.portfolio : ["","","",""]
+    };
+    $("syncHint").textContent = "เชื่อมต่อความน่ารักแล้ว ♡ (ดึงข้อมูลล่าสุดมาแล้ว)";
+  } else {
+    $("syncHint").textContent = "เชื่อมต่อความน่ารักแล้ว ♡ — กดบันทึกเพื่อสร้างครั้งแรก";
+  }
+  if(AUTHED) fillForm();
+}).catch(err => {
+  console.error(err);
+  $("syncHint").textContent = "เชื่อมต่อความน่ารักไม่สำเร็จชั่วคราว";
+  if(AUTHED) fillForm();
+});
 </script>
 </body>
 </html>
