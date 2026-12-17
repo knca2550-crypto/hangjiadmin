@@ -2,197 +2,107 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FDFBF0">
 <title>Hang Ji | หลังบ้านจัดการร้าน</title>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --mint:#DCE9FA;
-  --mint-2:#95BAEB;
-  --mint-3:#930400;
-  --cream:#FFF7E6;
-  --brown:#A34D48;
-  --brown-dark:#930400;
-  --bg:#FDFBF0;
-  --line:rgba(149,186,235,.65);
-  color-scheme:light;
-}
+:root{--mint:#DCE9FA;--mint-2:#95BAEB;--mint-3:#930400;--cream:#FFF7E6;--brown:#A34D48;--brown-dark:#930400;--bg:#FDFBF0;--line:rgba(149,186,235,.65);color-scheme:light}
 *{box-sizing:border-box;font-family:'Prompt',sans-serif;-webkit-tap-highlight-color:transparent}
-body{
-  margin:0;
-  min-height:100vh;
-  background:radial-gradient(circle at 50% 0%, #FFFDF7 0%, #FAF5E8 100%);
-  color:var(--brown-dark);
-  padding:16px 16px 110px;
-}
-.hidden{display:none!important}
-.wrap{max-width:760px;margin:0 auto}
-
-.lock-screen{
-  min-height:80vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.lock-card{
-  width:100%;
-  max-width:380px;
-  background:rgba(255,250,240,.96);
-  border:1px solid var(--line);
-  border-radius:26px;
-  padding:26px 22px;
-  box-shadow:0 12px 32px rgba(147,4,0,.12);
-  text-align:center;
-}
-.lock-card h2{margin:0 0 6px;font-size:21px;font-weight:700}
-.lock-card p{margin:0 0 16px;font-size:12px;color:var(--brown)}
-
-.topbar{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
-  background:rgba(255,250,240,.95);border:1px solid var(--line);border-radius:24px;
-  padding:16px 20px;box-shadow:0 8px 26px rgba(147,4,0,.08);margin-bottom:16px;
-}
-.brand h1{margin:0;font-size:20px;font-weight:700;color:var(--brown-dark)}
-.brand p{margin:2px 0 0;font-size:12px;color:var(--brown)}
-.top-actions{display:flex;flex-wrap:wrap;gap:8px}
-
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#FFFDF7 0%,#FAF5E8 100%);color:var(--brown-dark);padding:16px 16px 110px}
+.hidden{display:none!important}.wrap{max-width:760px;margin:0 auto}
+.lock-screen{min-height:80vh;display:flex;align-items:center;justify-content:center}
+.lock-card{width:100%;max-width:380px;background:rgba(255,250,240,.96);border:1px solid var(--line);border-radius:26px;padding:26px 22px;box-shadow:0 12px 32px rgba(147,4,0,.12);text-align:center}
+.lock-card h2{margin:0 0 6px;font-size:21px;font-weight:700}.lock-card p{margin:0 0 16px;font-size:12px;color:var(--brown)}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,250,240,.95);border:1px solid var(--line);border-radius:24px;padding:16px 20px;box-shadow:0 8px 26px rgba(147,4,0,.08);margin-bottom:16px}
+.brand h1{margin:0;font-size:20px;font-weight:700}.brand p{margin:2px 0 0;font-size:12px;color:var(--brown)}.top-actions{display:flex;flex-wrap:wrap;gap:8px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}
-.tab-btn{
-  border:1px solid var(--line);background:#FFF7E6;color:var(--brown-dark);
-  border-radius:16px;padding:10px 16px;font-size:13px;font-weight:600;
-  white-space:nowrap;cursor:pointer;transition:.2s;
-}
-.tab-btn.active{
-  background:linear-gradient(135deg,#930400,#A81712);color:#FFF7E6;
-  border-color:#930400;box-shadow:0 6px 16px rgba(147,4,0,.22);
-}
-
-.panel{display:none}
-.panel.active{display:block}
-
-.card{
-  background:rgba(255,250,240,.95);border:1px solid var(--line);border-radius:22px;
-  padding:18px;box-shadow:0 8px 24px rgba(147,4,0,.07);margin-bottom:14px;
-}
-.card-title{
-  margin:0 0 12px;font-size:15px;font-weight:700;color:var(--brown-dark);
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-}
-.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:600px){.grid-2{grid-template-columns:1fr}}
-
-.field{margin-bottom:12px}
-.field label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:var(--brown-dark)}
-.input,.textarea,.select{
-  width:100%;border:1px solid var(--mint-2);background:#FFFAF0;color:var(--brown-dark);
-  border-radius:14px;padding:11px 13px;font-size:13px;outline:0;transition:.2s;
-}
-.input:focus,.textarea:focus,.select:focus{
-  border-color:#930400;box-shadow:0 0 0 3px rgba(149,186,235,.35);
-}
-.textarea{min-height:76px;resize:vertical}
-
-.color-row{display:flex;align-items:center;gap:10px}
-.color-picker{
-  width:48px;height:42px;border:1px solid var(--mint-2);
-  border-radius:12px;background:#FFF;padding:2px;cursor:pointer;flex-shrink:0;
-}
-
-.btn{
-  border:0;border-radius:14px;padding:10px 15px;font-size:12px;font-weight:600;
-  cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-}
-.btn:active{transform:scale(.97)}
-.btn-primary{
-  background:linear-gradient(135deg,#930400,#A81712);color:#FFF7E6;
-  box-shadow:0 6px 16px rgba(147,4,0,.24);
-}
-.btn-soft{background:#DCE9FA;color:#930400;border:1px solid var(--mint-2)}
-.btn-danger{background:#FFE5E3;color:#930400;border:1px solid #F2B5B0}
-
-.list-item{
-  border:1px solid var(--line);background:#FFFDF7;border-radius:18px;
-  padding:14px;margin-bottom:10px;
-}
-.list-item-head{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;
-}
-.badge{
-  font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;
-  background:#DCE9FA;color:#930400;
-}
-.check-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:12px;font-weight:500}
-.check-row label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:0}
-
-.save-bar{
-  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
-  width:calc(100% - 32px);max-width:720px;z-index:50;
-  background:rgba(255,247,230,.96);backdrop-filter:blur(12px);
-  border:1px solid var(--mint-2);border-radius:22px;padding:12px 16px;
-  box-shadow:0 12px 30px rgba(147,4,0,.18);
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
-.save-status{font-size:12px;color:var(--brown)}
-.save-btn{padding:12px 22px;font-size:13px;border-radius:15px}
-
-#toast{
-  position:fixed;top:18px;left:50%;transform:translate(-50%,-100px);z-index:200;
-  background:#930400;color:#FFF7E6;padding:11px 20px;border-radius:999px;
-  font-size:12px;font-weight:500;box-shadow:0 10px 26px rgba(147,4,0,.28);
-  transition:transform .35s ease;
-}
-#toast.show{transform:translate(-50%,0)}
+.tab-btn{border:1px solid var(--line);background:#FFF7E6;color:var(--brown-dark);border-radius:16px;padding:10px 16px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;transition:.2s}
+.tab-btn.active{background:linear-gradient(135deg,#930400,#A81712);color:#FFF7E6;border-color:#930400;box-shadow:0 6px 16px rgba(147,4,0,.22)}
+.panel{display:none}.panel.active{display:block}
+.card{background:rgba(255,250,240,.95);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(147,4,0,.07);margin-bottom:14px}
+.card-title{margin:0 0 12px;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:600px){.grid-2{grid-template-columns:1fr}}
+.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:600;margin-bottom:5px}
+.input,.textarea,.select{width:100%;border:1px solid var(--mint-2);background:#FFFAF0;color:var(--brown-dark);border-radius:14px;padding:11px 13px;font-size:13px;outline:0;transition:.2s}
+.input:disabled,.color-picker:disabled{opacity:.65;cursor:not-allowed}
+.input:focus,.textarea:focus,.select:focus{border-color:#930400;box-shadow:0 0 0 3px rgba(149,186,235,.35)}.textarea{min-height:76px;resize:vertical}
+.img-box{border:1px dashed var(--mint-2);background:#FFFDF7;border-radius:18px;padding:14px;margin-bottom:12px}
+.img-preview-row{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.preview-avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--mint-2);background:#DCE9FA;flex-shrink:0}
+.preview-banner{width:160px;height:78px;border-radius:14px;object-fit:cover;border:2px solid var(--mint-2);background:#DCE9FA;flex-shrink:0}
+.preview-thumb{width:54px;height:54px;border-radius:12px;object-fit:cover;border:1px solid var(--mint-2);background:#DCE9FA;flex-shrink:0}
+.preview-empty{display:grid;place-items:center;font-size:11px;color:var(--brown)}.img-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.color-row{display:flex;align-items:center;gap:10px}.color-picker{width:48px;height:42px;border:1px solid var(--mint-2);border-radius:12px;background:#FFF;padding:2px;cursor:pointer;flex-shrink:0}
+.btn{border:0;border-radius:14px;padding:10px 15px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,#930400,#A81712);color:#FFF7E6;box-shadow:0 6px 16px rgba(147,4,0,.24)}.btn-soft{background:#DCE9FA;color:#930400;border:1px solid var(--mint-2)}.btn-danger{background:#FFE5E3;color:#930400;border:1px solid #F2B5B0}
+.list-item{border:1px solid var(--line);background:#FFFDF7;border-radius:18px;padding:14px;margin-bottom:10px}.list-item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:#DCE9FA;color:#930400}.check-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:12px;font-weight:500}.check-row label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:0}
+.save-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:calc(100% - 32px);max-width:720px;z-index:50;background:rgba(255,247,230,.96);backdrop-filter:blur(12px);border:1px solid var(--mint-2);border-radius:22px;padding:12px 16px;box-shadow:0 12px 30px rgba(147,4,0,.18);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.save-status{font-size:12px;color:var(--brown)}.save-btn{padding:12px 22px;font-size:13px;border-radius:15px}
+#toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-100px);z-index:200;background:#930400;color:#FFF7E6;padding:11px 20px;border-radius:999px;font-size:12px;font-weight:500;box-shadow:0 10px 26px rgba(147,4,0,.28);transition:transform .35s ease}#toast.show{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 <div id="toast"></div>
-
-<!-- หน้าล็อกอิน -->
 <div class="lock-screen" id="lockScreen">
   <div class="lock-card">
     <h2>เข้าสู่ระบบหลังบ้าน ♡</h2>
     <p>กรอกรหัสผ่านเพื่อจัดการร้าน Hang Ji</p>
-    <div class="field">
-      <input class="input" type="password" id="loginPass" placeholder="กรอกรหัสผ่านหลังบ้าน">
-    </div>
-    <button class="btn btn-primary" style="width:100%;padding:12px" id="loginBtn">เข้าสู่ระบบ</button>
-    <p id="loginHint" style="margin-top:12px;font-size:11px;opacity:.85">รหัสเริ่มต้น: hangji123</p>
+    <div class="field"><input class="input" type="password" id="loginPass" placeholder="กรอกรหัสผ่านหลังบ้าน" autocomplete="current-password"></div>
+    <button class="btn btn-primary" style="width:100%;padding:12px" id="loginBtn" type="button">เข้าสู่ระบบ</button>
+    <p style="margin-top:12px;font-size:11px;opacity:.85">รหัสเริ่มต้น: hangji123</p>
   </div>
 </div>
 
-<!-- หน้าจัดการร้าน -->
 <div class="wrap hidden" id="adminApp">
   <header class="topbar">
-    <div class="brand">
-      <h1>Hang Ji · Admin Panel</h1>
-      <p id="syncHint">กำลังเชื่อมต่อความน่ารัก...</p>
-    </div>
+    <div class="brand"><h1>Hang Ji · Admin Panel</h1><p id="syncHint">กำลังเชื่อมต่อความน่ารัก...</p></div>
     <div class="top-actions">
-      <button class="btn btn-soft" onclick="exportJSON()">สำรอง JSON</button>
-      <label class="btn btn-soft">
-        นำเข้า JSON <input type="file" accept=".json" onchange="importJSON(event)" hidden>
-      </label>
-      <button class="btn btn-danger" onclick="logoutAdmin()">ออกจากระบบ</button>
+      <button class="btn btn-soft" type="button" onclick="exportJSON()">สำรอง JSON</button>
+      <label class="btn btn-soft">นำเข้า JSON <input type="file" accept=".json" onchange="importJSON(event)" hidden></label>
+      <button class="btn btn-danger" type="button" onclick="logoutAdmin()">ออกจากระบบ</button>
     </div>
   </header>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="shop" onclick="switchTab('shop')">ข้อมูลร้าน & รหัสผ่าน</button>
-    <button class="tab-btn" data-tab="colors" onclick="switchTab('colors')">สีธีม</button>
-    <button class="tab-btn" data-tab="products" onclick="switchTab('products')">สินค้าและบริการ</button>
-    <button class="tab-btn" data-tab="queue" onclick="switchTab('queue')">เช็กคิวงาน</button>
-    <button class="tab-btn" data-tab="portfolio" onclick="switchTab('portfolio')">ผลงานและโมดูล</button>
+    <button class="tab-btn active" type="button" data-tab="shop" onclick="switchTab('shop')">ข้อมูลร้าน & รูปภาพ</button>
+    <button class="tab-btn" type="button" data-tab="colors" onclick="switchTab('colors')">สีปัจจุบันของร้าน</button>
+    <button class="tab-btn" type="button" data-tab="products" onclick="switchTab('products')">สินค้าและบริการ</button>
+    <button class="tab-btn" type="button" data-tab="queue" onclick="switchTab('queue')">เช็กคิวงาน</button>
+    <button class="tab-btn" type="button" data-tab="portfolio" onclick="switchTab('portfolio')">ผลงานและโมดูล</button>
   </div>
 
-  <!-- แท็บ 1: ข้อมูลร้าน & รหัสผ่าน -->
   <section class="panel active" id="panel-shop">
     <div class="card">
-      <div class="card-title">รหัสผ่านเข้าหลังบ้าน</div>
-      <div class="field">
-        <label>รหัสผ่านสำหรับเข้าหลังบ้าน (แก้ไขได้)</label>
-        <input class="input" type="text" id="adminPass" placeholder="ตั้งรหัสผ่านใหม่">
+      <div class="card-title">รูปโปรไฟล์และรูปแบนเนอร์ (Cover)</div>
+      <div class="img-box">
+        <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">รูปโปรไฟล์ (Avatar)</label>
+        <input class="input" id="avatar" placeholder="วางลิงก์รูปภาพ หรือเลือกรูปจากเครื่อง" oninput="updateShopImagePreview()">
+        <div class="img-preview-row">
+          <div id="avatarPreviewWrap"></div>
+          <div class="img-actions">
+            <label class="btn btn-soft">เลือกรูปจากเครื่อง <input type="file" accept="image/*" onchange="pickImageToInput(event,'avatar')" hidden></label>
+            <button class="btn btn-danger" type="button" onclick="clearShopImage('avatar')">ลบรูปโปรไฟล์</button>
+          </div>
+        </div>
       </div>
+      <div class="img-box">
+        <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">รูปแบนเนอร์ / Cover</label>
+        <input class="input" id="cover" placeholder="วางลิงก์รูปภาพ หรือเลือกรูปจากเครื่อง" oninput="updateShopImagePreview()">
+        <div class="img-preview-row">
+          <div id="coverPreviewWrap"></div>
+          <div class="img-actions">
+            <label class="btn btn-soft">เลือกรูปจากเครื่อง <input type="file" accept="image/*" onchange="pickImageToInput(event,'cover')" hidden></label>
+            <button class="btn btn-danger" type="button" onclick="clearShopImage('cover')">ลบรูปแบนเนอร์</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">รหัสผ่านเข้าหลังบ้าน</div>
+      <div class="field"><label>รหัสผ่านสำหรับเข้าหลังบ้าน (แก้ไขได้)</label><input class="input" type="text" id="adminPass" placeholder="ตั้งรหัสผ่านใหม่"></div>
     </div>
 
     <div class="card">
@@ -209,50 +119,30 @@ body{
     </div>
 
     <div class="card">
-      <div class="card-title">รูปภาพและช่องทางติดต่อ</div>
+      <div class="card-title">ช่องทางการติดต่อ</div>
       <div class="grid-2">
         <div class="field"><label>ลิงก์ LINE</label><input class="input" id="line" placeholder="https://line.me/ti/p/..."></div>
         <div class="field"><label>ลิงก์ Facebook</label><input class="input" id="facebook" placeholder="https://facebook.com/..."></div>
-        <div class="field"><label>URL รูป Avatar</label><input class="input" id="avatar" placeholder="https://..."></div>
-        <div class="field"><label>URL รูป Cover</label><input class="input" id="cover" placeholder="https://..."></div>
       </div>
     </div>
   </section>
 
-  <!-- แท็บ 2: สีธีม -->
   <section class="panel" id="panel-colors">
     <div class="card">
       <div class="card-title">
-        <span>ปรับสีธีมของร้าน (ส่งผลถึงหน้าบ้าน)</span>
-        <button class="btn btn-soft" onclick="resetColors()">คืนค่าสีเดิม</button>
+        <span id="colorLockLabel">สีปัจจุบันของร้าน (ล็อกกันเปลี่ยนมั่วอยู่)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-soft" type="button" id="toggleColorLockBtn" onclick="toggleColorLock()">ปลดล็อกเพื่อแก้สี</button>
+          <button class="btn btn-soft" type="button" onclick="resetColors()">คืนค่าสีปัจจุบันของร้าน</button>
+        </div>
       </div>
+      <p style="margin:0 0 12px;font-size:12px;color:var(--brown)">ค่าเริ่มต้นคือสีปัจจุบันของร้าน Hang Ji (#930400, #95BAEB, #DCE9FA, #A34D48, #FDFBF0)</p>
       <div class="grid-2" id="colorFields"></div>
     </div>
   </section>
 
-  <!-- แท็บ 3: สินค้าและบริการ -->
-  <section class="panel" id="panel-products">
-    <div class="card">
-      <div class="card-title">
-        <span>รายการสินค้าและบริการ</span>
-        <button class="btn btn-primary" onclick="addProduct()">+ เพิ่มรายการ</button>
-      </div>
-      <div id="productList"></div>
-    </div>
-  </section>
-
-  <!-- แท็บ 4: เช็กคิวงาน -->
-  <section class="panel" id="panel-queue">
-    <div class="card">
-      <div class="card-title">
-        <span>รายการคิวงาน</span>
-        <button class="btn btn-primary" onclick="addQueueItem()">+ เพิ่มคิวงาน</button>
-      </div>
-      <div id="queueList"></div>
-    </div>
-  </section>
-
-  <!-- แท็บ 5: ผลงานและโมดูล -->
+  <section class="panel" id="panel-products"><div class="card"><div class="card-title"><span>รายการสินค้าและบริการ</span><button class="btn btn-primary" type="button" onclick="addProduct()">+ เพิ่มรายการ</button></div><div id="productList"></div></div></section>
+  <section class="panel" id="panel-queue"><div class="card"><div class="card-title"><span>รายการคิวงาน</span><button class="btn btn-primary" type="button" onclick="addQueueItem()">+ เพิ่มคิวงาน</button></div><div id="queueList"></div></div></section>
   <section class="panel" id="panel-portfolio">
     <div class="card">
       <div class="card-title">หัวข้อส่วนต่างๆ บนหน้าบ้าน</div>
@@ -272,425 +162,108 @@ body{
         <label><input type="checkbox" id="fnQueue"> เช็กคิวงาน</label>
       </div>
     </div>
-    <div class="card">
-      <div class="card-title">
-        <span>URL รูปตัวอย่างผลงาน</span>
-        <button class="btn btn-soft" onclick="addPortfolioSlot()">+ เพิ่มช่องรูป</button>
-      </div>
-      <div id="portfolioList"></div>
-    </div>
+    <div class="card"><div class="card-title"><span>รูปภาพตัวอย่างผลงาน (เพิ่ม/ลบได้)</span><button class="btn btn-soft" type="button" onclick="addPortfolioSlot()">+ เพิ่มรูปภาพ</button></div><div id="portfolioList"></div></div>
   </section>
 </div>
 
 <div class="save-bar hidden" id="saveBar">
   <span class="save-status" id="saveStatus">พร้อมบันทึกความน่ารัก ♡</span>
-  <button class="btn btn-primary save-btn" onclick="saveToFirestore()">บันทึกขึ้นหน้าบ้าน ♡</button>
+  <button class="btn btn-primary save-btn" type="button" onclick="saveToFirestore()">บันทึกขึ้นหน้าบ้าน ♡</button>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyBs0RBjQd3a0YS4Cvw-afEHYdhdR4sINLo",
-  authDomain: "hang-ji-6c853.firebaseapp.com",
-  projectId: "hang-ji-6c853",
-  storageBucket: "hang-ji-6c853.firebasestorage.app",
-  messagingSenderId: "160102081168",
-  appId: "1:160102081168:web:8ac27c87699f300e082e15",
-  measurementId: "G-HDDH17TEPZ"
-};
-
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
-db.settings({ experimentalForceLongPolling: true, useFetchStreams: false });
-const docRef = db.collection("store").doc("config");
-
-const THEME_COLORS = {
-  mint: "#DCE9FA",
-  mint2: "#95BAEB",
-  mint3: "#930400",
-  mintAccent: "#95BAEB",
-  brown: "#A34D48",
-  brownDark: "#930400",
-  bgTop: "#FDFBF0",
-  bgMid: "#FDFBF0",
-  bgBot: "#FDFBF0"
-};
-
-const COLOR_LABELS = [
-  ["mint3", "สีหลักเข้ม (ปุ่ม/หัวข้อ)"],
-  ["mint2", "สีฟ้าพาสเทล (ขอบ/ไฮไลต์)"],
-  ["mint", "สีฟ้าอ่อน (พื้นหลังการ์ด)"],
-  ["brown", "สีน้ำตาลข้อความรอง"],
-  ["brownDark", "สีน้ำตาลเข้มข้อความหลัก"],
-  ["bgTop", "สีพื้นหลังหน้าเว็บ"]
-];
-
-const DEFAULT_DATA = {
-  adminPass: "hangji123",
-  shopName: "Hang Ji",
-  headerSub: "ONLINE STORE",
-  shopBio: "Welcome to my little shop",
-  openStatus: "OPEN FOR ORDER",
-  coverTitle: "Hang Ji ♡",
-  coverSub: "YOUR LITTLE ONLINE SHOP",
-  footerText: "Thank you for visiting Hang Ji ♡\nHave a lovely day! ✿",
-  line: "https://line.me",
-  facebook: "https://facebook.com",
-  avatar: "",
-  cover: "",
-  portfolio: ["", "", "", ""],
-  colors: { ...THEME_COLORS },
-  functions: { payment: true, portfolio: true, products: true, queue: true, contact: true },
-  products: [],
-  queue: [],
-  titles: {
-    products: "สินค้าและบริการ",
-    portfolio: "ตัวอย่างผลงาน",
-    queue: "เช็กคิวงาน",
-    contact: "ช่องทางการติดต่อ ♡"
-  }
-};
-
-let DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
-let AUTHED = false;
-try { AUTHED = sessionStorage.getItem("hj_auth") === "1"; } catch(e){}
-
-const $ = id => document.getElementById(id);
-const escAttr = v => String(v ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
-
-function showToast(msg){
-  const t = $("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2500);
-}
-
-function setAuthState(ok){
-  AUTHED = ok;
-  try { sessionStorage.setItem("hj_auth", ok ? "1" : "0"); } catch(e){}
-  $("lockScreen").classList.toggle("hidden", ok);
-  $("adminApp").classList.toggle("hidden", !ok);
-  $("saveBar").classList.toggle("hidden", !ok);
-}
-
-function unlockAdmin(){
-  const input = $("loginPass").value.trim();
-  const expected = String(DATA.adminPass || DEFAULT_DATA.adminPass).trim();
-  if(input === expected){
-    setAuthState(true);
-    fillForm();
-    showToast("เข้าสู่ระบบหลังบ้านแล้ว ♡");
-  } else {
-    showToast("รหัสผ่านไม่ถูกต้องค่ะ");
-  }
-}
-
-function logoutAdmin(){
-  setAuthState(false);
-  $("loginPass").value = "";
-  showToast("ออกจากระบบแล้ว");
-}
-
-$("loginBtn").addEventListener("click", unlockAdmin);
-$("loginPass").addEventListener("keydown", e => {
-  if(e.key === "Enter") unlockAdmin();
-});
-
-function switchTab(tab){
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
-}
-
+const DEFAULT_PASS="hangji123",STORE_COLORS={mint:"#DCE9FA",mint2:"#95BAEB",mint3:"#930400",mintAccent:"#95BAEB",brown:"#A34D48",brownDark:"#930400",bgTop:"#FDFBF0",bgMid:"#FDFBF0",bgBot:"#FDFBF0"};
+const COLOR_LABELS=[["mint3","สีหลักเข้มปัจจุบัน (#930400)"],["mint2","สีฟ้าพาสเทลปัจจุบัน (#95BAEB)"],["mint","สีฟ้าอ่อนปัจจุบัน (#DCE9FA)"],["brown","สีน้ำตาลรองปัจจุบัน (#A34D48)"],["brownDark","สีน้ำตาลเข้มปัจจุบัน (#930400)"],["bgTop","สีพื้นหลังปัจจุบัน (#FDFBF0)"]];
+const DEFAULT_DATA={adminPass:DEFAULT_PASS,shopName:"Hang Ji",headerSub:"ONLINE STORE",shopBio:"Welcome to my little shop",openStatus:"OPEN FOR ORDER",coverTitle:"Hang Ji ♡",coverSub:"YOUR LITTLE ONLINE SHOP",footerText:"Thank you for visiting Hang Ji ♡\nHave a lovely day! ✿",line:"https://line.me",facebook:"https://facebook.com",avatar:"",cover:"",portfolio:["","","",""],colors:{...STORE_COLORS},functions:{payment:true,portfolio:true,products:true,queue:true,contact:true},products:[],queue:[],titles:{products:"สินค้าและบริการ",portfolio:"ตัวอย่างผลงาน",queue:"เช็กคิวงาน",contact:"ช่องทางการติดต่อ ♡"}};
+let DATA=structuredClone(DEFAULT_DATA),AUTHED=false,COLOR_LOCKED=true,toastTimer;
+try{AUTHED=sessionStorage.getItem("hj_auth")==="1"}catch{}
+const $=id=>document.getElementById(id),escAttr=v=>String(v??"").replace(/[&"<>]/g,c=>({"&":"&amp;",'"':"&quot;","<":"&lt;",">":"&gt;"})[c]);
+const isImg=u=>/^(https?:\/\/|data:image\/(png|jpe?g|gif|webp);base64,)/i.test(String(u||"").trim()),isHex=v=>/^#[0-9a-fA-F]{6}$/.test(String(v||"").trim());
+function showToast(m){const t=$("toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2500)}
+function setAuthState(ok){AUTHED=!!ok;try{sessionStorage.setItem("hj_auth",AUTHED?"1":"0")}catch{};$("lockScreen").classList.toggle("hidden",AUTHED);$("adminApp").classList.toggle("hidden",!AUTHED);$("saveBar").classList.toggle("hidden",!AUTHED)}
+function unlockAdmin(){const v=String($("loginPass").value||"").trim(),s=String(DATA?.adminPass||"").trim(),ok=[DEFAULT_PASS];if(s&&!ok.includes(s))ok.push(s);if(v&&ok.includes(v)){setAuthState(true);fillForm();showToast("เข้าสู่ระบบหลังบ้านแล้ว ♡")}else showToast("รหัสผ่านไม่ถูกต้องค่ะ (ลอง hangji123)")}
+function logoutAdmin(){setAuthState(false);$("loginPass").value="";showToast("ออกจากระบบแล้ว")}
+$("loginBtn").onclick=unlockAdmin;$("loginPass").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();unlockAdmin()}};
+function switchTab(t){document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+t))}
+function applyColorLockUI(){document.querySelectorAll("#colorFields .color-picker,#colorFields .color-hex").forEach(el=>el.disabled=COLOR_LOCKED);$("colorLockLabel").textContent=COLOR_LOCKED?"สีปัจจุบันของร้าน (ล็อกกันเปลี่ยนมั่วอยู่)":"สีปัจจุบันของร้าน (ปลดล็อกแก้สีแล้ว)";$("toggleColorLockBtn").textContent=COLOR_LOCKED?"ปลดล็อกเพื่อแก้สี":"ล็อกสีกันเปลี่ยนมั่ว"}
+function toggleColorLock(){COLOR_LOCKED=!COLOR_LOCKED;applyColorLockUI();showToast(COLOR_LOCKED?"ล็อกสีปัจจุบันของร้านไว้แล้ว":"ปลดล็อกการแก้สีแล้ว")}
 function renderColorInputs(){
-  const c = { ...THEME_COLORS, ...(DATA.colors || {}) };
-  $("colorFields").innerHTML = COLOR_LABELS.map(([k, lbl]) => `
-    <div class="field">
-      <label>${lbl}</label>
-      <div class="color-row">
-        <input type="color" class="color-picker" data-ck="${k}" value="${escAttr(/^#[0-9a-fA-F]{6}$/.test(c[k]) ? c[k] : THEME_COLORS[k])}">
-        <input type="text" class="input color-hex" data-ck="${k}" value="${escAttr(c[k] || THEME_COLORS[k])}">
-      </div>
-    </div>
-  `).join("");
-
-  document.querySelectorAll("#colorFields .color-picker").forEach(p => {
-    p.addEventListener("input", () => {
-      const hex = p.parentElement.querySelector(".color-hex");
-      if(hex) hex.value = p.value.toUpperCase();
-    });
-  });
-  document.querySelectorAll("#colorFields .color-hex").forEach(h => {
-    h.addEventListener("input", () => {
-      const picker = h.parentElement.querySelector(".color-picker");
-      if(picker && /^#[0-9a-fA-F]{6}$/.test(h.value.trim())) picker.value = h.value.trim();
-    });
-  });
+  const c={...STORE_COLORS,...(DATA.colors||{})};
+  $("colorFields").innerHTML=COLOR_LABELS.map(([k,l])=>{const v=isHex(c[k])?c[k]:STORE_COLORS[k];return`<div class="field"><label>${l}</label><div class="color-row"><input type="color" class="color-picker" data-ck="${k}" value="${escAttr(v)}"><input type="text" class="input color-hex" data-ck="${k}" value="${escAttr(v)}"></div></div>`}).join("");
+  document.querySelectorAll("#colorFields .color-picker").forEach(p=>p.oninput=()=>{const h=p.parentElement.querySelector(".color-hex");if(h)h.value=p.value.toUpperCase()});
+  document.querySelectorAll("#colorFields .color-hex").forEach(h=>h.oninput=()=>{const p=h.parentElement.querySelector(".color-picker");if(p&&isHex(h.value.trim()))p.value=h.value.trim()});
+  applyColorLockUI();
 }
-
-function readColorsFromDOM(){
-  const c = { ...THEME_COLORS, ...(DATA.colors || {}) };
-  document.querySelectorAll("#colorFields .color-hex").forEach(i => {
-    const val = i.value.trim();
-    c[i.dataset.ck] = val || THEME_COLORS[i.dataset.ck];
-  });
-  c.bgMid = c.bgTop;
-  c.bgBot = c.bgTop;
-  c.mintAccent = c.mint2;
-  return c;
+function readColorsFromDOM(){const c={...STORE_COLORS,...(DATA.colors||{})};document.querySelectorAll("#colorFields .color-hex").forEach(i=>{const r=i.value.trim();c[i.dataset.ck]=isHex(r)?r:STORE_COLORS[i.dataset.ck]});return{...c,bgMid:c.bgTop,bgBot:c.bgTop,mintAccent:c.mint2}}
+function resetColors(){DATA.colors={...STORE_COLORS};renderColorInputs();showToast("คืนค่าเป็นสีปัจจุบันของร้าน Hang Ji แล้ว")}
+function updateShopImagePreview(){
+  const av=$("avatar").value.trim(),cov=$("cover").value.trim();
+  $("avatarPreviewWrap").innerHTML=isImg(av)?`<img class="preview-avatar" src="${escAttr(av)}" alt="Avatar">`:`<div class="preview-avatar preview-empty">ไม่มีรูป</div>`;
+  $("coverPreviewWrap").innerHTML=isImg(cov)?`<img class="preview-banner" src="${escAttr(cov)}" alt="Cover">`:`<div class="preview-banner preview-empty">ไม่มีแบนเนอร์</div>`;
 }
-
-function resetColors(){
-  DATA.colors = { ...THEME_COLORS };
-  renderColorInputs();
-  showToast("คืนค่าสีธีมเดิมแล้ว (กดบันทึกเพื่ออัปเดต)");
-}
-
+function clearShopImage(k){$(k).value="";updateShopImagePreview();showToast(k==="avatar"?"ลบรูปโปรไฟล์แล้ว":"ลบรูปแบนเนอร์แล้ว")}
+function pickImageToInput(e,id){const f=e.target.files?.[0];if(!f)return;if(f.size>450*1024){showToast("ไฟล์ใหญ่เกิน 450KB ใช้ URL แทนจะดีกว่า");e.target.value="";return}const r=new FileReader();r.onload=()=>{$(id).value=r.result;updateShopImagePreview();showToast("เลือกรูปภาพแล้ว (กดบันทึกเพื่ออัปเดต)")};r.readAsDataURL(f);e.target.value=""}
 function fillForm(){
-  $("adminPass").value = DATA.adminPass || DEFAULT_DATA.adminPass;
-  $("shopName").value = DATA.shopName || "";
-  $("headerSub").value = DATA.headerSub || "";
-  $("shopBio").value = DATA.shopBio || "";
-  $("openStatus").value = DATA.openStatus || "";
-  $("coverTitle").value = DATA.coverTitle || "";
-  $("coverSub").value = DATA.coverSub || "";
-  $("footerText").value = DATA.footerText || "";
-  $("line").value = DATA.line || "";
-  $("facebook").value = DATA.facebook || "";
-  $("avatar").value = DATA.avatar || "";
-  $("cover").value = DATA.cover || "";
-
-  $("titleContact").value = DATA.titles?.contact || "ช่องทางการติดต่อ ♡";
-  $("titlePortfolio").value = DATA.titles?.portfolio || "ตัวอย่างผลงาน";
-  $("titleProducts").value = DATA.titles?.products || "สินค้าและบริการ";
-  $("titleQueue").value = DATA.titles?.queue || "เช็กคิวงาน";
-
-  $("fnContact").checked = DATA.functions?.contact !== false;
-  $("fnPortfolio").checked = DATA.functions?.portfolio !== false;
-  $("fnProducts").checked = DATA.functions?.products !== false;
-  $("fnQueue").checked = DATA.functions?.queue !== false;
-
-  renderColorInputs();
-  renderProductsAdmin();
-  renderQueueAdmin();
-  renderPortfolioAdmin();
+  ["adminPass","shopName","headerSub","shopBio","openStatus","coverTitle","coverSub","footerText","line","facebook","avatar","cover"].forEach(k=>$(k).value=DATA[k]??(k==="adminPass"?DEFAULT_PASS:""));
+  $("titleContact").value=DATA.titles?.contact||"ช่องทางการติดต่อ ♡";$("titlePortfolio").value=DATA.titles?.portfolio||"ตัวอย่างผลงาน";
+  $("titleProducts").value=DATA.titles?.products||"สินค้าและบริการ";$("titleQueue").value=DATA.titles?.queue||"เช็กคิวงาน";
+  ["Contact","Portfolio","Products","Queue"].forEach(k=>$("fn"+k).checked=DATA.functions?.[k.toLowerCase()]!==false);
+  updateShopImagePreview();renderColorInputs();renderProductsAdmin();renderQueueAdmin();renderPortfolioAdmin();
 }
-
 function readForm(){
-  readProductsFromDOM();
-  readQueueFromDOM();
-  readPortfolioFromDOM();
-  return {
-    ...DATA,
-    adminPass: $("adminPass").value.trim() || DEFAULT_DATA.adminPass,
-    shopName: $("shopName").value.trim() || "Hang Ji",
-    headerSub: $("headerSub").value.trim() || "ONLINE STORE",
-    shopBio: $("shopBio").value.trim(),
-    openStatus: $("openStatus").value.trim() || "OPEN FOR ORDER",
-    coverTitle: $("coverTitle").value.trim() || "Hang Ji ♡",
-    coverSub: $("coverSub").value.trim() || "YOUR LITTLE ONLINE SHOP",
-    footerText: $("footerText").value,
-    line: $("line").value.trim(),
-    facebook: $("facebook").value.trim(),
-    avatar: $("avatar").value.trim(),
-    cover: $("cover").value.trim(),
-    colors: readColorsFromDOM(),
-    titles: {
-      contact: $("titleContact").value.trim() || "ช่องทางการติดต่อ ♡",
-      portfolio: $("titlePortfolio").value.trim() || "ตัวอย่างผลงาน",
-      products: $("titleProducts").value.trim() || "สินค้าและบริการ",
-      queue: $("titleQueue").value.trim() || "เช็กคิวงาน"
-    },
-    functions: {
-      ...(DATA.functions || {}),
-      contact: $("fnContact").checked,
-      portfolio: $("fnPortfolio").checked,
-      products: $("fnProducts").checked,
-      queue: $("fnQueue").checked
-    },
-    products: DATA.products,
-    queue: DATA.queue,
-    portfolio: DATA.portfolio
-  };
+  readProductsFromDOM();readQueueFromDOM();readPortfolioFromDOM();
+  return{...DATA,adminPass:$("adminPass").value.trim()||DEFAULT_PASS,shopName:$("shopName").value.trim()||"Hang Ji",headerSub:$("headerSub").value.trim()||"ONLINE STORE",shopBio:$("shopBio").value.trim(),openStatus:$("openStatus").value.trim()||"OPEN FOR ORDER",coverTitle:$("coverTitle").value.trim()||"Hang Ji ♡",coverSub:$("coverSub").value.trim()||"YOUR LITTLE ONLINE SHOP",footerText:$("footerText").value,line:$("line").value.trim(),facebook:$("facebook").value.trim(),avatar:$("avatar").value.trim(),cover:$("cover").value.trim(),colors:readColorsFromDOM(),titles:{contact:$("titleContact").value.trim()||"ช่องทางการติดต่อ ♡",portfolio:$("titlePortfolio").value.trim()||"ตัวอย่างผลงาน",products:$("titleProducts").value.trim()||"สินค้าและบริการ",queue:$("titleQueue").value.trim()||"เช็กคิวงาน"},functions:{...(DATA.functions||{}),contact:$("fnContact").checked,portfolio:$("fnPortfolio").checked,products:$("fnProducts").checked,queue:$("fnQueue").checked},products:DATA.products,queue:DATA.queue,portfolio:DATA.portfolio};
 }
-
 function renderProductsAdmin(){
-  const box = $("productList");
-  if(!DATA.products.length){
-    box.innerHTML = `<p style="font-size:13px;color:var(--brown)">ยังไม่มีสินค้า กดปุ่ม "+ เพิ่มรายการ" เพื่อเริ่มต้นได้เลย</p>`;
-    return;
-  }
-  box.innerHTML = DATA.products.map((p, idx) => `
-    <div class="list-item">
-      <div class="list-item-head">
-        <span class="badge">สินค้า #${idx + 1}</span>
-        <button class="btn btn-danger" onclick="removeItem('products', ${idx})">ลบ</button>
-      </div>
-      <div class="grid-2">
-        <div class="field"><label>ชื่อสินค้า/บริการ</label><input class="input p-name" value="${escAttr(p.name)}"></div>
-        <div class="field"><label>ราคาเริ่มต้น (บาท)</label><input class="input p-price" type="number" min="0" value="${Number(p.price || 0)}"></div>
-      </div>
-      <div class="field"><label>คำอธิบายสั้นๆ</label><input class="input p-desc" value="${escAttr(p.desc)}"></div>
-      <div class="field"><label>URL รูปภาพสินค้า</label><input class="input p-img" value="${escAttr(p.img)}" placeholder="https://..."></div>
-      <div class="check-row"><label><input type="checkbox" class="p-on" ${p.on !== false ? "checked" : ""}> แสดงบนหน้าบ้าน</label></div>
-    </div>
-  `).join("");
+  $("productList").innerHTML=DATA.products.length?DATA.products.map((p,i)=>`<div class="list-item"><div class="list-item-head"><span class="badge">สินค้า #${i+1}</span><button class="btn btn-danger" type="button" onclick="removeItem('products',${i})">ลบ</button></div><div class="grid-2"><div class="field"><label>ชื่อสินค้า/บริการ</label><input class="input p-name" value="${escAttr(p.name)}"></div><div class="field"><label>ราคาเริ่มต้น (บาท)</label><input class="input p-price" type="number" min="0" value="${Number(p.price||0)}"></div></div><div class="field"><label>คำอธิบายสั้นๆ</label><input class="input p-desc" value="${escAttr(p.desc)}"></div><div class="field"><label>URL รูปภาพสินค้า</label><div style="display:flex;gap:8px;align-items:center">${isImg(p.img)?`<img class="preview-thumb" src="${escAttr(p.img)}" alt="">`:""}<input class="input p-img" value="${escAttr(p.img)}" placeholder="https://..."><button class="btn btn-soft" type="button" onclick="clearProductImg(${i})">ลบรูป</button></div></div><div class="check-row"><label><input type="checkbox" class="p-on" ${p.on!==false?"checked":""}> แสดงบนหน้าบ้าน</label></div></div>`).join(""):`<p style="font-size:13px;color:var(--brown)">ยังไม่มีสินค้า กด "+ เพิ่มรายการ"</p>`;
 }
-
-function readProductsFromDOM(){
-  DATA.products = [...document.querySelectorAll("#productList .list-item")].map(el => ({
-    name: el.querySelector(".p-name").value.trim(),
-    price: Number(el.querySelector(".p-price").value || 0),
-    desc: el.querySelector(".p-desc").value.trim(),
-    img: el.querySelector(".p-img").value.trim(),
-    on: el.querySelector(".p-on").checked
-  }));
-}
-
+function clearProductImg(i){readProductsFromDOM();DATA.products[i].img="";renderProductsAdmin()}
+function readProductsFromDOM(){DATA.products=[...document.querySelectorAll("#productList .list-item")].map(el=>({name:el.querySelector(".p-name").value.trim(),price:Number(el.querySelector(".p-price").value||0),desc:el.querySelector(".p-desc").value.trim(),img:el.querySelector(".p-img").value.trim(),on:el.querySelector(".p-on").checked}))}
 function renderQueueAdmin(){
-  const box = $("queueList");
-  if(!DATA.queue.length){
-    box.innerHTML = `<p style="font-size:13px;color:var(--brown)">ยังไม่มีคิวงาน กดปุ่ม "+ เพิ่มคิวงาน" ได้เลย</p>`;
-    return;
-  }
-  box.innerHTML = DATA.queue.map((q, idx) => `
-    <div class="list-item">
-      <div class="list-item-head">
-        <span class="badge">คิว #${idx + 1}</span>
-        <button class="btn btn-danger" onclick="removeItem('queue', ${idx})">ลบ</button>
-      </div>
-      <div class="grid-2">
-        <div class="field"><label>ชื่อลูกค้า</label><input class="input q-name" value="${escAttr(q.name)}"></div>
-        <div class="field"><label>ชื่องาน / รายการ</label><input class="input q-job" value="${escAttr(q.job)}"></div>
-        <div class="field">
-          <label>สถานะคิว</label>
-          <select class="select q-status">
-            <option value="wait" ${q.status === "wait" ? "selected" : ""}>รอคิว</option>
-            <option value="doing" ${q.status === "doing" ? "selected" : ""}>กำลังทำ</option>
-            <option value="done" ${q.status === "done" ? "selected" : ""}>เสร็จแล้ว</option>
-            <option value="sent" ${q.status === "sent" ? "selected" : ""}>ส่งมอบแล้ว</option>
-          </select>
-        </div>
-        <div class="field"><label>กำหนดส่ง (ถ้ามี)</label><input class="input q-due" value="${escAttr(q.due || "")}" placeholder="เช่น 20 ธ.ค."></div>
-      </div>
-      <div class="check-row"><label><input type="checkbox" class="q-paid" ${q.paid ? "checked" : ""}> ชำระเงินแล้ว</label></div>
-    </div>
-  `).join("");
+  const opts=[["wait","รอคิว"],["doing","กำลังทำ"],["done","เสร็จแล้ว"],["sent","ส่งมอบแล้ว"]];
+  $("queueList").innerHTML=DATA.queue.length?DATA.queue.map((q,i)=>`<div class="list-item"><div class="list-item-head"><span class="badge">คิว #${i+1}</span><button class="btn btn-danger" type="button" onclick="removeItem('queue',${i})">ลบ</button></div><div class="grid-2"><div class="field"><label>ชื่อลูกค้า</label><input class="input q-name" value="${escAttr(q.name)}"></div><div class="field"><label>ชื่องาน / รายการ</label><input class="input q-job" value="${escAttr(q.job)}"></div><div class="field"><label>สถานะคิว</label><select class="select q-status">${opts.map(([v,t])=>`<option value="${v}" ${q.status===v?"selected":""}>${t}</option>`).join("")}</select></div><div class="field"><label>กำหนดส่ง (ถ้ามี)</label><input class="input q-due" value="${escAttr(q.due||"")}" placeholder="เช่น 20 ธ.ค."></div></div><div class="check-row"><label><input type="checkbox" class="q-paid" ${q.paid?"checked":""}> ชำระเงินแล้ว</label></div></div>`).join(""):`<p style="font-size:13px;color:var(--brown)">ยังไม่มีคิวงาน กด "+ เพิ่มคิวงาน"</p>`;
 }
-
-function readQueueFromDOM(){
-  DATA.queue = [...document.querySelectorAll("#queueList .list-item")].map(el => ({
-    name: el.querySelector(".q-name").value.trim(),
-    job: el.querySelector(".q-job").value.trim(),
-    status: el.querySelector(".q-status").value,
-    due: el.querySelector(".q-due").value.trim(),
-    paid: el.querySelector(".q-paid").checked
-  }));
-}
-
+function readQueueFromDOM(){DATA.queue=[...document.querySelectorAll("#queueList .list-item")].map(el=>({name:el.querySelector(".q-name").value.trim(),job:el.querySelector(".q-job").value.trim(),status:el.querySelector(".q-status").value,due:el.querySelector(".q-due").value.trim(),paid:el.querySelector(".q-paid").checked}))}
 function renderPortfolioAdmin(){
-  const list = Array.isArray(DATA.portfolio) && DATA.portfolio.length ? DATA.portfolio : ["","","",""];
-  $("portfolioList").innerHTML = list.map((url, idx) => `
-    <div class="field">
-      <label>ผลงานช่องที่ ${idx + 1}</label>
-      <div style="display:flex;gap:8px">
-        <input class="input pf-url" value="${escAttr(url)}" placeholder="https://...">
-        <button class="btn btn-danger" onclick="removeItem('portfolio', ${idx})">ลบ</button>
-      </div>
-    </div>
-  `).join("");
+  $("portfolioList").innerHTML=DATA.portfolio.length?DATA.portfolio.map((u,i)=>`<div class="list-item"><div class="list-item-head"><span class="badge">ผลงาน #${i+1}</span><button class="btn btn-danger" type="button" onclick="removeItem('portfolio',${i})">ลบรูปนี้</button></div><div style="display:flex;gap:10px;align-items:center">${isImg(u)?`<img class="preview-thumb" src="${escAttr(u)}" alt="">`:""}<input class="input pf-url" value="${escAttr(u)}" placeholder="https://..."></div></div>`).join(""):`<p style="font-size:13px;color:var(--brown)">ยังไม่มีรูปตัวอย่างผลงาน กด "+ เพิ่มรูปภาพ"</p>`;
 }
+function readPortfolioFromDOM(){DATA.portfolio=[...document.querySelectorAll("#portfolioList .pf-url")].map(i=>i.value.trim())}
+function addProduct(){readProductsFromDOM();DATA.products.push({name:"รายการใหม่",price:99,desc:"รายละเอียดสินค้า",img:"",on:true});renderProductsAdmin()}
+function addQueueItem(){readQueueFromDOM();DATA.queue.unshift({name:"",job:"",status:"wait",due:"",paid:false});renderQueueAdmin()}
+function addPortfolioSlot(){readPortfolioFromDOM();DATA.portfolio.push("");renderPortfolioAdmin()}
+function removeItem(t,i){t==="products"?readProductsFromDOM():t==="queue"?readQueueFromDOM():readPortfolioFromDOM();DATA[t].splice(i,1);t==="products"?renderProductsAdmin():t==="queue"?renderQueueAdmin():renderPortfolioAdmin()}
 
-function readPortfolioFromDOM(){
-  DATA.portfolio = [...document.querySelectorAll("#portfolioList .pf-url")].map(i => i.value.trim());
-}
-
-function addProduct(){ readProductsFromDOM(); DATA.products.push({ name:"รายการใหม่", price:99, desc:"รายละเอียดสินค้า", img:"", on:true }); renderProductsAdmin(); }
-function addQueueItem(){ readQueueFromDOM(); DATA.queue.unshift({ name:"", job:"", status:"wait", due:"", paid:false }); renderQueueAdmin(); }
-function addPortfolioSlot(){ readPortfolioFromDOM(); DATA.portfolio.push(""); renderPortfolioAdmin(); }
-function removeItem(type, idx){
-  if(type === "products"){ readProductsFromDOM(); DATA.products.splice(idx, 1); renderProductsAdmin(); }
-  else if(type === "queue"){ readQueueFromDOM(); DATA.queue.splice(idx, 1); renderQueueAdmin(); }
-  else { readPortfolioFromDOM(); DATA.portfolio.splice(idx, 1); renderPortfolioAdmin(); }
-}
+let docRef=null;
+try{
+  const cfg={apiKey:"AIzaSyBs0RBjQd3a0YS4Cvw-afEHYdhdR4sINLo",authDomain:"hang-ji-6c853.firebaseapp.com",projectId:"hang-ji-6c853",storageBucket:"hang-ji-6c853.firebasestorage.app",messagingSenderId:"160102081168",appId:"1:160102081168:web:8ac27c87699f300e082e15",measurementId:"G-HDDH17TEPZ"};
+  if(window.firebase&&!firebase.apps.length)firebase.initializeApp(cfg);
+  if(window.firebase){const db=firebase.firestore();db.settings({experimentalForceLongPolling:true,useFetchStreams:false});docRef=db.collection("store").doc("config")}
+}catch(e){console.error(e)}
 
 async function saveToFirestore(){
-  const payload = readForm();
-  $("saveStatus").textContent = "กำลังบันทึกความน่ารัก...";
-  try {
-    await docRef.set(payload, { merge: true });
-    DATA = payload;
-    $("saveStatus").textContent = "บันทึกสำเร็จแล้ว ♡";
-    showToast("อัปเดตข้อมูลขึ้นหน้าบ้านเรียบร้อยแล้ว");
-  } catch(err){
-    console.error(err);
-    $("saveStatus").textContent = "บันทึกไม่สำเร็จ (ลองใหม่อีกครั้งนะ)";
-    showToast("เกิดข้อผิดพลาดในการบันทึก");
-  }
+  const payload=readForm();$("saveStatus").textContent="กำลังบันทึกความน่ารัก...";
+  if(!docRef){DATA=payload;$("saveStatus").textContent="บันทึกในเครื่องแล้ว ♡";showToast("บันทึกข้อมูลเรียบร้อย");return}
+  try{await docRef.set(payload,{merge:true});DATA=payload;$("saveStatus").textContent="บันทึกสำเร็จแล้ว ♡";showToast("อัปเดตข้อมูลขึ้นหน้าบ้านเรียบร้อยแล้ว")}
+  catch(e){console.error(e);$("saveStatus").textContent="บันทึกไม่สำเร็จ (ลองใหม่อีกครั้งนะ)";showToast("เกิดข้อผิดพลาดในการบันทึก")}
 }
-
-function exportJSON(){
-  const data = readForm();
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
-  a.download = "hang-ji-store-backup.json";
-  a.click();
-  URL.revokeObjectURL(a.href);
-  showToast("ดาวน์โหลดไฟล์สำรองแล้ว");
-}
-
+function exportJSON(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(readForm(),null,2)],{type:"application/json"}));a.download="hang-ji-store-backup.json";a.click();URL.revokeObjectURL(a.href);showToast("ดาวน์โหลดไฟล์สำรองแล้ว")}
 function importJSON(e){
-  const file = e.target.files?.[0];
-  if(!file) return;
-  const r = new FileReader();
-  r.onload = () => {
-    try {
-      const p = JSON.parse(r.result);
-      DATA = {
-        ...DEFAULT_DATA,
-        ...p,
-        colors: { ...THEME_COLORS, ...(p.colors || {}) },
-        titles: { ...DEFAULT_DATA.titles, ...(p.titles || {}) },
-        functions: { ...DEFAULT_DATA.functions, ...(p.functions || {}) },
-        products: Array.isArray(p.products) ? p.products : [],
-        queue: Array.isArray(p.queue) ? p.queue : [],
-        portfolio: Array.isArray(p.portfolio) ? p.portfolio : ["","","",""]
-      };
-      fillForm();
-      showToast("นำเข้าข้อมูลเรียบร้อย (กดบันทึกเพื่ออัปเดตหน้าบ้าน)");
-    } catch {
-      showToast("ไฟล์ JSON ไม่ถูกต้อง");
-    }
-  };
-  r.readAsText(file);
-  e.target.value = "";
+  const f=e.target.files?.[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const p=JSON.parse(r.result);DATA={...DEFAULT_DATA,...p,colors:{...STORE_COLORS,...(p.colors||{})},titles:{...DEFAULT_DATA.titles,...(p.titles||{})},functions:{...DEFAULT_DATA.functions,...(p.functions||{})},products:Array.isArray(p.products)?p.products:[],queue:Array.isArray(p.queue)?p.queue:[],portfolio:Array.isArray(p.portfolio)?p.portfolio:[]};fillForm();showToast("นำเข้าข้อมูลเรียบร้อย (กดบันทึกเพื่ออัปเดต)")}catch{showToast("ไฟล์ JSON ไม่ถูกต้อง")}};
+  r.readAsText(f);e.target.value="";
 }
 
 setAuthState(AUTHED);
-
-docRef.get().then(snap => {
-  if(snap.exists){
-    const d = snap.data();
-    DATA = {
-      ...DEFAULT_DATA,
-      ...d,
-      colors: { ...THEME_COLORS, ...(d.colors || {}) },
-      titles: { ...DEFAULT_DATA.titles, ...(d.titles || {}) },
-      functions: { ...DEFAULT_DATA.functions, ...(d.functions || {}) },
-      products: Array.isArray(d.products) ? d.products : [],
-      queue: Array.isArray(d.queue) ? d.queue : [],
-      portfolio: Array.isArray(d.portfolio) ? d.portfolio : ["","","",""]
-    };
-    $("syncHint").textContent = "เชื่อมต่อความน่ารักแล้ว ♡ (ดึงข้อมูลล่าสุดมาแล้ว)";
-  } else {
-    $("syncHint").textContent = "เชื่อมต่อความน่ารักแล้ว ♡ — กดบันทึกเพื่อสร้างครั้งแรก";
-  }
-  if(AUTHED) fillForm();
-}).catch(err => {
-  console.error(err);
-  $("syncHint").textContent = "เชื่อมต่อความน่ารักไม่สำเร็จชั่วคราว";
-  if(AUTHED) fillForm();
-});
+if(AUTHED)fillForm();
+if(docRef){
+  docRef.get().then(snap=>{
+    if(snap.exists){const d=snap.data()||{};DATA={...DEFAULT_DATA,...d,adminPass:d.adminPass||DEFAULT_PASS,colors:{...STORE_COLORS,...(d.colors||{})},titles:{...DEFAULT_DATA.titles,...(d.titles||{})},functions:{...DEFAULT_DATA.functions,...(d.functions||{})},products:Array.isArray(d.products)?d.products:[],queue:Array.isArray(d.queue)?d.queue:[],portfolio:Array.isArray(d.portfolio)?d.portfolio:[]};if($("syncHint"))$("syncHint").textContent="เชื่อมต่อความน่ารักแล้ว ♡ (ดึงข้อมูลล่าสุดมาแล้ว)"}
+    else if($("syncHint"))$("syncHint").textContent="เชื่อมต่อความน่ารักแล้ว ♡ — กดบันทึกเพื่อสร้างครั้งแรก";
+    if(AUTHED)fillForm();
+  }).catch(e=>{console.error(e);if($("syncHint"))$("syncHint").textContent="เชื่อมต่อความน่ารักไม่สำเร็จชั่วคราว";if(AUTHED)fillForm()});
+}else if($("syncHint"))$("syncHint").textContent="เชื่อมต่อความน่ารักในโหมดออฟไลน์";
 </script>
 </body>
 </html>
