@@ -208,8 +208,6 @@ body{
         <div class="field"><label>คำโปรยใต้โลโก้บน</label><input class="input" id="headerSub"></div>
         <div class="field"><label>คำแนะนำตัวใต้โปรไฟล์</label><input class="input" id="shopBio"></div>
         <div class="field"><label>ป้ายสถานะร้าน</label><input class="input" id="openStatus"></div>
-        <div class="field"><label>หัวข้อบนภาพ Cover</label><input class="input" id="coverTitle"></div>
-        <div class="field"><label>คำบรรยายบนภาพ Cover</label><input class="input" id="coverSub"></div>
       </div>
       <div class="field"><label>ข้อความท้ายหน้า (Footer)</label><textarea class="textarea" id="footerText"></textarea></div>
     </div>
@@ -296,8 +294,8 @@ const DEFAULT_DATA = {
   headerSub: "ONLINE STORE",
   shopBio: "Welcome to my little shop",
   openStatus: "OPEN FOR ORDER",
-  coverTitle: "Hang Ji ♡",
-  coverSub: "YOUR LITTLE ONLINE SHOP",
+  coverTitle: "",
+  coverSub: "",
   footerText: "Thank you for visiting Hang Ji ♡\nHave a lovely day! ✿",
   line: "https://line.me",
   facebook: "https://facebook.com",
@@ -482,8 +480,6 @@ function fillForm(){
   $("headerSub").value = DATA.headerSub || "";
   $("shopBio").value = DATA.shopBio || "";
   $("openStatus").value = DATA.openStatus || "";
-  $("coverTitle").value = DATA.coverTitle || "";
-  $("coverSub").value = DATA.coverSub || "";
   $("footerText").value = DATA.footerText || "";
   $("line").value = DATA.line || "";
   $("facebook").value = DATA.facebook || "";
@@ -516,8 +512,8 @@ function readForm(){
     headerSub: $("headerSub").value.trim() || "ONLINE STORE",
     shopBio: $("shopBio").value.trim(),
     openStatus: $("openStatus").value.trim() || "OPEN FOR ORDER",
-    coverTitle: $("coverTitle").value.trim() || "Hang Ji ♡",
-    coverSub: $("coverSub").value.trim() || "YOUR LITTLE ONLINE SHOP",
+    coverTitle: "",
+    coverSub: "",
     footerText: $("footerText").value,
     line: $("line").value.trim(),
     facebook: $("facebook").value.trim(),
@@ -651,7 +647,7 @@ function importJSON(e){
   r.onload = () => {
     try {
       const p = JSON.parse(r.result);
-      DATA = { ...DEFAULT_DATA, ...p, colors: { ...STORE_COLORS, ...(p.colors || {}) }, titles: { ...DEFAULT_DATA.titles, ...(p.titles || {}) }, functions: { ...DEFAULT_DATA.functions, ...(p.functions || {}) }, products: Array.isArray(p.products) ? p.products : [], queue: Array.isArray(p.queue) ? p.queue : [], portfolio: Array.isArray(p.portfolio) ? p.portfolio : [] };
+      DATA = { ...DEFAULT_DATA, ...p, coverTitle: "", coverSub: "", colors: { ...STORE_COLORS, ...(p.colors || {}) }, titles: { ...DEFAULT_DATA.titles, ...(p.titles || {}) }, functions: { ...DEFAULT_DATA.functions, ...(p.functions || {}) }, products: Array.isArray(p.products) ? p.products : [], queue: Array.isArray(p.queue) ? p.queue : [], portfolio: Array.isArray(p.portfolio) ? p.portfolio : [] };
       fillForm(); showToast("นำเข้าข้อมูลเรียบร้อย (กดบันทึกเพื่ออัปเดตหน้าบ้าน)");
     } catch { showToast("ไฟล์ JSON ไม่ถูกต้อง"); }
   };
@@ -665,7 +661,7 @@ if(docRef){
   docRef.get().then(snap => {
     if(snap.exists){
       const d = snap.data() || {};
-      DATA = { ...DEFAULT_DATA, ...d, adminPass: d.adminPass || DEFAULT_PASS, colors: { ...STORE_COLORS, ...(d.colors || {}) }, titles: { ...DEFAULT_DATA.titles, ...(d.titles || {}) }, functions: { ...DEFAULT_DATA.functions, ...(d.functions || {}) }, products: Array.isArray(d.products) ? d.products : [], queue: Array.isArray(d.queue) ? d.queue : [], portfolio: Array.isArray(d.portfolio) ? d.portfolio : [] };
+      DATA = { ...DEFAULT_DATA, ...d, adminPass: d.adminPass || DEFAULT_PASS, coverTitle: "", coverSub: "", colors: { ...STORE_COLORS, ...(d.colors || {}) }, titles: { ...DEFAULT_DATA.titles, ...(d.titles || {}) }, functions: { ...DEFAULT_DATA.functions, ...(d.functions || {}) }, products: Array.isArray(d.products) ? d.products : [], queue: Array.isArray(d.queue) ? d.queue : [], portfolio: Array.isArray(d.portfolio) ? d.portfolio : [] };
       if($("syncHint")) $("syncHint").textContent = "เชื่อมต่อความน่ารักแล้ว ♡ (ดึงข้อมูลล่าสุดมาแล้ว)";
     } else if($("syncHint")) $("syncHint").textContent = "เชื่อมต่อความน่ารักแล้ว ♡ — กดบันทึกเพื่อสร้างครั้งแรก";
     if(AUTHED) fillForm();
