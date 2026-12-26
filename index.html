@@ -194,6 +194,26 @@ body{
     </div>
 
     <div class="card">
+      <div class="card-title">บัญชีสำหรับโอนเงิน (Payment)</div>
+      <div class="grid-2">
+        <div class="field"><label>ธนาคาร / พร้อมเพย์</label><input class="input" id="bankName" placeholder="เช่น ธนาคารกสิกรไทย (KBank)"></div>
+        <div class="field"><label>เลขบัญชี / เบอร์พร้อมเพย์</label><input class="input" id="accountNo" placeholder="เช่น 000-0-00000-0"></div>
+      </div>
+      <div class="field"><label>ชื่อบัญชี</label><input class="input" id="accountName" placeholder="เช่น ชื่อบัญชีร้าน Hang Ji"></div>
+      <div class="img-box" style="margin-bottom:0">
+        <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px">รูป QR Code โอนเงิน</label>
+        <input class="input" id="qr" placeholder="วางลิงก์รูป QR หรือเลือกรูปจากเครื่อง" oninput="updateShopImagePreview()">
+        <div class="img-preview-row">
+          <div id="qrPreviewWrap"></div>
+          <div class="img-actions">
+            <label class="btn btn-soft">เลือกรูปจากเครื่อง <input type="file" accept="image/*" onchange="pickImageToInput(event, 'qr')" hidden></label>
+            <button class="btn btn-danger" type="button" onclick="clearShopImage('qr')">ลบรูป QR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
       <div class="card-title">รหัสผ่านเข้าหลังบ้าน</div>
       <div class="field">
         <label>รหัสผ่านสำหรับเข้าหลังบ้าน (แก้ไขได้)</label>
@@ -254,6 +274,7 @@ body{
         <label><input type="checkbox" id="fnPortfolio"> ตัวอย่างผลงาน</label>
         <label><input type="checkbox" id="fnProducts"> สินค้าและบริการ</label>
         <label><input type="checkbox" id="fnQueue"> เช็กคิวงาน</label>
+        <label><input type="checkbox" id="fnPayment"> บัญชีสำหรับโอนเงิน</label>
       </div>
     </div>
     <div class="card"><div class="card-title"><span>รูปภาพตัวอย่างผลงาน (เพิ่ม/ลบได้)</span><button class="btn btn-soft" type="button" onclick="addPortfolioSlot()">+ เพิ่มรูปภาพ</button></div><div id="portfolioList"></div></div>
@@ -296,9 +317,13 @@ const DEFAULT_DATA = {
   openStatus: "OPEN FOR ORDER",
   coverTitle: "",
   coverSub: "",
-  footerText: "Thank you for visiting Hang Ji ♡\nHave a lovely day! ✿",
+  footerText: "Thank you for visiting Hang Ji Ი ᰍ ݃\nHave a lovely day! 🥞",
   line: "https://line.me",
   facebook: "https://facebook.com",
+  bankName: "ธนาคารกสิกรไทย (KBank)",
+  accountNo: "000-0-00000-0",
+  accountName: "ชื่อบัญชีร้าน Hang Ji",
+  qr: "",
   avatar: "",
   cover: "",
   portfolio: ["", "", "", ""],
@@ -310,7 +335,7 @@ const DEFAULT_DATA = {
     products: "สินค้าและบริการ",
     portfolio: "ตัวอย่างผลงาน",
     queue: "เช็กคิวงาน",
-    contact: "ช่องทางการติดต่อ ♡"
+    contact: "٭˚🍒∘˙ ช่องทางการติดต่อ"
   }
 };
 
@@ -424,7 +449,9 @@ function renderColorInputs(){
 
 function readColorsFromDOM(){
   const c = { ...STORE_COLORS, ...(DATA.colors || {}) };
-  document.querySelectorAll("#colorFields .color-hex").forEach(i => {
+  const hexes = document.querySelectorAll("#colorFields .color-hex");
+  if(!hexes.length) return c;
+  hexes.forEach(i => {
     const raw = i.value.trim();
     c[i.dataset.ck] = isHex(raw) ? raw : STORE_COLORS[i.dataset.ck];
   });
@@ -441,19 +468,23 @@ function resetColors(){
 }
 
 function updateShopImagePreview(){
-  const av = $("avatar").value.trim(), cov = $("cover").value.trim();
+  const av = $("avatar").value.trim(), cov = $("cover").value.trim(), qr = $("qr").value.trim();
   $("avatarPreviewWrap").innerHTML = isValidImg(av)
     ? `<img class="preview-avatar" src="${escAttr(av)}" alt="Avatar">`
     : `<div class="preview-avatar preview-empty">ไม่มีรูป</div>`;
   $("coverPreviewWrap").innerHTML = isValidImg(cov)
     ? `<img class="preview-banner" src="${escAttr(cov)}" alt="Cover">`
     : `<div class="preview-banner preview-empty">ไม่มีแบนเนอร์</div>`;
+  $("qrPreviewWrap").innerHTML = isValidImg(qr)
+    ? `<img class="preview-thumb" src="${escAttr(qr)}" alt="QR">`
+    : `<div class="preview-thumb preview-empty">ไม่มี QR</div>`;
 }
 
 function clearShopImage(key){
   $(key).value = "";
   updateShopImagePreview();
-  showToast(key === "avatar" ? "ลบรูปโปรไฟล์แล้ว (กดบันทึกเพื่ออัปเดตหน้าบ้าน)" : "ลบรูปแบนเนอร์แล้ว (กดบันทึกเพื่ออัปเดตหน้าบ้าน)");
+  const labels = { avatar:"ลบรูปโปรไฟล์แล้ว", cover:"ลบรูปแบนเนอร์แล้ว", qr:"ลบรูป QR แล้ว" };
+  showToast((labels[key] || "ลบรูปแล้ว") + " (กดบันทึกเพื่ออัปเดตหน้าบ้าน)");
 }
 
 function pickImageToInput(e, inputId){
@@ -483,9 +514,13 @@ function fillForm(){
   $("footerText").value = DATA.footerText || "";
   $("line").value = DATA.line || "";
   $("facebook").value = DATA.facebook || "";
+  $("bankName").value = DATA.bankName || "";
+  $("accountNo").value = DATA.accountNo || "";
+  $("accountName").value = DATA.accountName || "";
+  $("qr").value = DATA.qr || "";
   $("avatar").value = DATA.avatar || "";
   $("cover").value = DATA.cover || "";
-  $("titleContact").value = DATA.titles?.contact || "ช่องทางการติดต่อ ♡";
+  $("titleContact").value = DATA.titles?.contact || "٭˚🍒∘˙ ช่องทางการติดต่อ";
   $("titlePortfolio").value = DATA.titles?.portfolio || "ตัวอย่างผลงาน";
   $("titleProducts").value = DATA.titles?.products || "สินค้าและบริการ";
   $("titleQueue").value = DATA.titles?.queue || "เช็กคิวงาน";
@@ -493,6 +528,7 @@ function fillForm(){
   $("fnPortfolio").checked = DATA.functions?.portfolio !== false;
   $("fnProducts").checked = DATA.functions?.products !== false;
   $("fnQueue").checked = DATA.functions?.queue !== false;
+  $("fnPayment").checked = DATA.functions?.payment !== false;
 
   updateShopImagePreview();
   renderColorInputs();
@@ -502,9 +538,9 @@ function fillForm(){
 }
 
 function readForm(){
-  readProductsFromDOM();
-  readQueueFromDOM();
-  readPortfolioFromDOM();
+  if(document.querySelectorAll("#productList .list-item").length) readProductsFromDOM();
+  if(document.querySelectorAll("#queueList .list-item").length) readQueueFromDOM();
+  if(document.querySelectorAll("#portfolioList .pf-url").length) readPortfolioFromDOM();
   return {
     ...DATA,
     adminPass: $("adminPass").value.trim() || DEFAULT_PASS,
@@ -517,11 +553,15 @@ function readForm(){
     footerText: $("footerText").value,
     line: $("line").value.trim(),
     facebook: $("facebook").value.trim(),
+    bankName: $("bankName").value.trim() || DEFAULT_DATA.bankName,
+    accountNo: $("accountNo").value.trim() || DEFAULT_DATA.accountNo,
+    accountName: $("accountName").value.trim() || DEFAULT_DATA.accountName,
+    qr: $("qr").value.trim(),
     avatar: $("avatar").value.trim(),
     cover: $("cover").value.trim(),
     colors: readColorsFromDOM(),
     titles: {
-      contact: $("titleContact").value.trim() || "ช่องทางการติดต่อ ♡",
+      contact: $("titleContact").value.trim() || "٭˚🍒∘˙ ช่องทางการติดต่อ",
       portfolio: $("titlePortfolio").value.trim() || "ตัวอย่างผลงาน",
       products: $("titleProducts").value.trim() || "สินค้าและบริการ",
       queue: $("titleQueue").value.trim() || "เช็กคิวงาน"
@@ -531,7 +571,8 @@ function readForm(){
       contact: $("fnContact").checked,
       portfolio: $("fnPortfolio").checked,
       products: $("fnProducts").checked,
-      queue: $("fnQueue").checked
+      queue: $("fnQueue").checked,
+      payment: $("fnPayment").checked
     },
     products: DATA.products,
     queue: DATA.queue,
